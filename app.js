@@ -2,6 +2,10 @@
   "strict";
   const SUPPORTED_UNITS = new Set(["rupees", "lakhs", "crores"]);
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const PAGE_SIZE = 20;
+  const CHART_MAX_POINTS = 80;
+  let chartPage = 0;
+  let timelinePage = 0;
 
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -272,15 +276,16 @@
     const map = new Map(entries.map((e) => [e.year, e.record]));
     const revenue = years.map((y) => y.startsWith("gap:") ? null : map.get(y) ? toLakhs(map.get(y).revenue, map.get(y).unit) : null);
     const profit = years.map((y) => y.startsWith("gap:") ? null : map.get(y) ? toLakhs(map.get(y).profit, map.get(y).unit) : null);
-    function panel(title, values, color) {
-      const width = Math.max(720, years.length * 78), height = 205, left = 58, right = 18, top = 18, bottom = 54;
+    function panel(title, values, color, periods) {
+      const width = Math.max(720, Math.min(1800, periods.length * 78)), height = 205, left = 58, right = 18, top = 18, bottom = 54;
       const numeric = values.filter(Number.isFinite), low = title === "Profit" ? Math.min(0, ...numeric) : 0, high = Math.max(0, ...numeric);
       const span = Math.max(1, high - low), minimum = title === "Profit" ? low - span * .08 : 0, maximum = high + span * .08;
-      const x = (i) => years.length === 1 ? left + (width - left - right) / 2 : left + i * (width - left - right) / (years.length - 1);
+      const x = (i) => periods.length === 1 ? left + (width - left - right) / 2 : left + i * (width - left - right) / (periods.length - 1);
       const y = (v) => top + (height - top - bottom) - (v - minimum) / (maximum - minimum) * (height - top - bottom);
       let path = "", points = "", labels = "";
       values.forEach((v, i) => {
-        labels += `<text x="${x(i)}" y="${height - 8}" text-anchor="${i === 0 ? "start" : i === years.length - 1 ? "end" : "middle"}">${esc(years[i].startsWith("gap:") ? `${years[i].split(":")[1]} missing` : years[i])}</text>`;
+        const showLabel = i === 0 || i === periods.length - 1 || i % Math.max(1, Math.ceil(periods.length / 12)) === 0;
+        if (showLabel) labels += `<text x="${x(i)}" y="${height - 8}" text-anchor="${i === 0 ? "start" : i === periods.length - 1 ? "end" : "middle"}">${esc(periods[i].startsWith("gap:") ? `${periods[i].split(":")[1]} missing` : periods[i])}</text>`;
         if (!Number.isFinite(v)) return;
         path += `${path ? "L" : "M"}${x(i)},${y(v)}`;
         points += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}" stroke="white" stroke-width="2"><title>${esc(years[i])}: ${esc(money(v))}</title></circle>`;
@@ -297,14 +302,28 @@
       $("chartTable").innerHTML = "";
       return;
     }
-    $("chart").innerHTML = panel("Revenue", revenue, "#176b4a") + panel("Profit", profit, "#3869a8");
-    $("chartNote").textContent = "Values are converted to ₹ lakh. Unsupported units are omitted.";
-    $("chartTable").innerHTML = `<table><thead><tr><th>Financial year</th><th>Revenue</th><th>Profit</th><th>Record</th></tr></thead><tbody>${years.map((y) => {
+    const chartYears = years.length > CHART_MAX_POINTS
+      ? years.filter((_, i) => i % Math.ceil(years.length / CHART_MAX_POINTS) === 0 || i === years.length - 1)
+      : years;
+    const chartRevenue = chartYears.map((y) => y.startsWith("gap:") ? null : map.get(y) ? toLakhs(map.get(y).revenue, map.get(y).unit) : null);
+    const chartProfit = chartYears.map((y) => y.startsWith("gap:") ? null : map.get(y) ? toLakhs(map.get(y).profit, map.get(y).unit) : null);
+    $("chart").innerHTML = panel("Revenue", chartRevenue, "#176b4a", chartYears) + panel("Profit", chartProfit, "#3869a8", chartYears);
+    $("chartNote").textContent = years.length > CHART_MAX_POINTS
+      ? `Values are converted to ₹ lakh. Unsupported units are omitted. The chart samples ${chartYears.length} of ${years.length} periods; the table below retains all periods.`
+      : "Values are converted to ₹ lakh. Unsupported units are omitted.";
+    const tableYears = years;
+    const pageCount = Math.max(1, Math.ceil(tableYears.length / PAGE_SIZE));
+    chartPage = Math.min(chartPage, pageCount - 1);
+    const start = chartPage * PAGE_SIZE;
+    const pageYears = tableYears.slice(start, start + PAGE_SIZE);
+    $("chartTable").innerHTML = `<table><thead><tr><th>Financial year</th><th>Revenue</th><th>Profit</th><th>Record</th></tr></thead><tbody>${pageYears.map((y) => {
       if (y.startsWith("gap:")) return `<tr><td>${esc(y)}</td><td>Gap</td><td>Gap</td><td>No supplied accounts</td></tr>`;
       const e = map.get(y);
       if (!e) return `<tr><td>${esc(y)}</td><td>Unavailable</td><td>Unavailable</td><td>No supplied accounts</td></tr>`;
       return `<tr><td>${esc(y)}</td><td class="num">${esc(money(toLakhs(e.revenue, e.unit)))}</td><td class="num">${esc(money(toLakhs(e.profit, e.unit)))}</td><td>${esc(e.id)} · ${esc(moneyRaw(e.revenue, e.unit))} revenue; ${esc(moneyRaw(e.profit, e.unit))} profit</td></tr>`;
-    }).join("")}</tbody></table>`;
+    }).join("")}</tbody></table><div class="pagination"><span>Periods ${start + 1}-${Math.min(start + PAGE_SIZE, tableYears.length)} of ${tableYears.length}</span><span><button id="chartPrev" ${chartPage === 0 ? "disabled" : ""}>Previous</button> <button id="chartNext" ${chartPage >= pageCount - 1 ? "disabled" : ""}>Next</button></span></div>`;
+    $("chartPrev").addEventListener("click", () => { chartPage -= 1; renderChart(entries, years); });
+    $("chartNext").addEventListener("click", () => { chartPage += 1; renderChart(entries, years); });
   }
   function renderTimeline(data) {
     const years = coverageYears(data.filings);
@@ -316,7 +335,15 @@
     });
     const unassigned = data.filings.filter((f) => !valid.has(filingYear(f)));
     if (unassigned.length) sections.push(`<div class="year"><div class="year-top"><span class="year-name">Unassigned / malformed</span><span class="tag">${unassigned.length}</span></div>${unassigned.map((f) => `<div class="filing"><span class="fid">${esc(f.id)}</span><div><strong>${esc(f.form)}</strong> · ${esc(dateLabel(f.filed))}</div></div>`).join("")}</div>`);
-    $("timeline").innerHTML = sections.join("") || '<p class="small">No filing records are available.</p>';
+    const pageCount = Math.max(1, Math.ceil(sections.length / PAGE_SIZE));
+    timelinePage = Math.min(timelinePage, pageCount - 1);
+    const start = timelinePage * PAGE_SIZE;
+    $("timeline").innerHTML = sections.slice(start, start + PAGE_SIZE).join("") || '<p class="small">No filing records are available.</p>';
+    $("timelinePagination").innerHTML = sections.length
+      ? `<span>Sections ${start + 1}-${Math.min(start + PAGE_SIZE, sections.length)} of ${sections.length}</span><span><button id="timelinePrev" ${timelinePage === 0 ? "disabled" : ""}>Previous</button> <button id="timelineNext" ${timelinePage >= pageCount - 1 ? "disabled" : ""}>Next</button></span>`
+      : "";
+    $("timelinePrev")?.addEventListener("click", () => { timelinePage -= 1; renderTimeline(data); });
+    $("timelineNext")?.addEventListener("click", () => { timelinePage += 1; renderTimeline(data); });
   }
   function render(data) {
     const filings = data.filings;
@@ -386,6 +413,8 @@
     });
   }
   function activate(data, sourceName) {
+    chartPage = 0;
+    timelinePage = 0;
     render(data);
     $("dataLabel").textContent = sourceName === "filings.json" ? "Test fixture" : "Uploaded data";
     setStatus(`Loaded ${data.filings.length.toLocaleString("en-IN")} filing(s) from ${sourceName}.`);
