@@ -17,8 +17,8 @@ Original custom instructions no longer available
 
 # Filing audit — Tarangini Packaging Private Limited
 
-**Source:** `filings.json`  
-**Scope:** All 19 filing records, including duplicate records.  
+**Source:** `filings.json`
+**Scope:** All 19 filing records, including duplicate records.
 **Approach:** No corrections, assumptions, or silent normalization. Dates, financial values, units, and filing IDs are assessed exactly as supplied.
 
 <row gap={2} wrap="wrap">
