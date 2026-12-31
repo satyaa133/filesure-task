@@ -9,6 +9,7 @@ function filing(id, form, filed, financial_year, extra = {}) {
 const original = JSON.parse(fs.readFileSync("filings.json", "utf8"));
 assert.equal(app.validateSupported(original).compatible, true);
 assert(app.buildFindings(original).some((finding) => finding.title === "Duplicate filing identifiers"));
+assert.equal(app.cleanData(original).filings.length, original.filings.length - 1);
 
 const otherCompany = {
   company: "Northwind Research Limited",
@@ -57,6 +58,19 @@ const many = {
 };
 assert.equal(app.validateSupported(many).compatible, true);
 assert.equal(app.buildFindings(many).length >= 0, true);
+
+const duplicateAndInvalid = {
+  company: "Clean Data Company",
+  filings: [
+    filing("D1", "Accounts", "2024-04-01", "2023-24", { unit: "lakhs", revenue: 10, profit: 2 }),
+    filing("D1", "Accounts", "2025-04-01", "2024-25", { unit: "lakhs", revenue: 20, profit: 4 }),
+    filing("D2", "Accounts", "2025-04-01", "2024-25", { unit: "thousands", revenue: 30, profit: 5 })
+  ]
+};
+const cleaned = app.cleanData(duplicateAndInvalid);
+assert.equal(cleaned.filings.length, 1);
+assert.equal(cleaned.filings.find((record) => record.id === "D1").financial_year, "2024-25");
+assert.equal(cleaned.filings.some((record) => record.id === "D2"), false);
 
 const chronology = {
   company: "Linked Events",

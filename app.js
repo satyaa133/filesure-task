@@ -83,6 +83,31 @@
       return true;
     });
   }
+  function cleanData(data) {
+    const seen = new Map();
+    const valid = (data.filings || []).filter((f) => {
+      if (!f || typeof f !== "object" || Array.isArray(f)) return false;
+      if (f.id === undefined || f.id === null || String(f.id).trim() === "") return false;
+      if (typeof f.form !== "string" || !f.form.trim()) return false;
+      if (!parseDate(f.filed)) return false;
+      if (f.financial_year !== null && f.financial_year !== undefined && !parseFinancialYear(f.financial_year)) return false;
+      if (normalizeUnit(f.form).replace(/[_-]+/g, " ") === "accounts") {
+        if (!SUPPORTED_UNITS.has(normalizeUnit(f.unit))) return false;
+        if (typeof f.revenue !== "number" || !Number.isFinite(f.revenue)) return false;
+        if (typeof f.profit !== "number" || !Number.isFinite(f.profit)) return false;
+      }
+      return true;
+    });
+    valid.forEach((f) => {
+      const id = String(f.id);
+      const previous = seen.get(id);
+      if (!previous || (parseDate(f.filed)?.getTime() || 0) >= (parseDate(previous.filed)?.getTime() || 0)) seen.set(id, f);
+    });
+    return {
+      company: data.company,
+      filings: [...seen.values()]
+    };
+  }
   function coverageYears(filings) {
     const years = [...new Set(filings.map(filingYear).filter(Boolean))].sort((a, b) => +a.slice(0, 4) - +b.slice(0, 4));
     const out = [];
@@ -208,15 +233,15 @@
     const filings = data.filings;
     const accounts = getAccounts(filings);
     const duplicates = duplicateIds(filings);
-    if (duplicates.length) findings.push({ title: "Duplicate filing identifiers", status: "Confirmed data inconsistency", ids: duplicates.join(", "), why: "The same identifier occurs more than once.", treatment: "All records remain visible; duplicate identifiers are flagged.", source: filings.filter((f) => duplicates.includes(String(f.id))) });
+    if (duplicates.length) findings.push({ title: "Duplicate filing identifiers", status: "Confirmed data inconsistency", ids: duplicates.join(", "), why: "The same identifier occurs more than once.", treatment: "Only the latest dated valid record is used in the main dashboard; duplicate records remain available in this audit.", source: filings.filter((f) => duplicates.includes(String(f.id))) });
     const formats = new Set(filings.map((f) => /^\d{4}-\d{2}-\d{2}$/.test(f.filed || "") ? "YYYY-MM-DD" : /^\d{2}\/\d{2}\/\d{4}$/.test(f.filed || "") ? "DD/MM/YYYY" : "Other"));
     if (formats.size > 1) findings.push({ title: "Mixed filing date formats", status: "Confirmed data inconsistency", ids: filings.map((f) => f.id).join(", "), why: "The supplied dates use more than one format.", treatment: "Supported formats are parsed consistently; originals remain visible.", source: filings });
     const unknownUnits = accounts.filter((f) => !SUPPORTED_UNITS.has(normalizeUnit(f.unit)));
-    if (unknownUnits.length) findings.push({ title: "Unknown financial units", status: "Unable to determine", ids: unknownUnits.map((f) => f.id).join(", "), why: "At least one accounts unit is not supported.", treatment: "The records are retained but excluded from normalized calculations.", source: unknownUnits });
+    if (unknownUnits.length) findings.push({ title: "Unknown financial units", status: "Unable to determine", ids: unknownUnits.map((f) => f.id).join(", "), why: "At least one accounts unit is not supported.", treatment: "The affected records are excluded from the main dashboard and normalized calculations.", source: unknownUnits });
     const missingRequired = filings.filter((f) => f.id == null || f.form == null || f.filed == null);
-    if (missingRequired.length) findings.push({ title: "Missing required fields", status: "Missing information", ids: missingRequired.map((f) => f.id ?? "(missing id)").join(", "), why: "Required filing fields are absent.", treatment: "Affected records remain visible and are excluded from calculations where needed.", source: missingRequired });
+    if (missingRequired.length) findings.push({ title: "Missing required fields", status: "Missing information", ids: missingRequired.map((f) => f.id ?? "(missing id)").join(", "), why: "Required filing fields are absent.", treatment: "Affected records are excluded from the main dashboard and calculations.", source: missingRequired });
     const malformedYears = filings.filter((f) => f.financial_year != null && !parseFinancialYear(f.financial_year));
-    if (malformedYears.length) findings.push({ title: "Malformed financial years", status: "Unable to determine", ids: malformedYears.map((f) => f.id).join(", "), why: "A supplied financial-year label cannot be assigned reliably.", treatment: "Affected records are grouped as unassigned or invalid and excluded from year calculations.", source: malformedYears });
+    if (malformedYears.length) findings.push({ title: "Malformed financial years", status: "Unable to determine", ids: malformedYears.map((f) => f.id).join(", "), why: "A supplied financial-year label cannot be assigned reliably.", treatment: "Affected records are excluded from the main dashboard and year calculations.", source: malformedYears });
     const byYear = new Map();
     accounts.forEach((f) => { const y = filingYear(f); if (y) byYear.set(y, [...(byYear.get(y) || []), f]); });
     for (const [year, records] of byYear) if (records.length > 1) findings.push({ title: `Multiple accounts filings for ${year}`, status: "Potential anomaly", ids: records.map((f) => f.id).join(", "), why: "More than one accounts filing exists for the period.", treatment: "The latest dated record is used for display; every source record remains visible.", source: records });
@@ -288,7 +313,7 @@
         if (showLabel) labels += `<text x="${x(i)}" y="${height - 8}" text-anchor="${i === 0 ? "start" : i === periods.length - 1 ? "end" : "middle"}">${esc(periods[i].startsWith("gap:") ? `${periods[i].split(":")[1]} missing` : periods[i])}</text>`;
         if (!Number.isFinite(v)) return;
         path += `${path ? "L" : "M"}${x(i)},${y(v)}`;
-        points += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}" stroke="white" stroke-width="2"><title>${esc(years[i])}: ${esc(money(v))}</title></circle>`;
+        points += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}" stroke="white" stroke-width="2"><title>${esc(periods[i])}: ${esc(money(v))}</title></circle>`;
       });
       let grid = "";
       for (let i = 0; i <= 4; i++) {
@@ -346,7 +371,8 @@
     $("timelineNext")?.addEventListener("click", () => { timelinePage += 1; renderTimeline(data); });
   }
   function render(data) {
-    const filings = data.filings;
+    const clean = cleanData(data);
+    const filings = clean.filings;
     const accounts = getAccounts(filings);
     const entries = selectAccounts(accounts);
     const latest = entries[entries.length - 1];
@@ -373,7 +399,7 @@
     ];
     $("stats").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
     renderChart(entries, coverageYears(filings));
-    renderTimeline(data);
+    renderTimeline(clean);
     $("problems").innerHTML = findings.length ? findings.map((f) => `<article class="problem"><div class="problem-head"><h3>${esc(f.title)}</h3><span class="status ${f.status === "Confirmed data inconsistency" ? "confirmed" : f.status === "Missing information" ? "missing" : ""}">${esc(f.status)}</span></div><p><strong>Why:</strong> ${esc(f.why)}</p><p><strong>Treatment:</strong> ${esc(f.treatment)}</p><p><strong>Filing IDs / periods:</strong> ${esc(f.ids)}</p>${f.source.length ? `<details><summary>Source records</summary><pre class="source">${esc(JSON.stringify(f.source, null, 2))}</pre></details>` : ""}</article>`).join("") : '<p class="small">No automated anomalies detected.</p>';
   }
   function $ (id) { return document.getElementById(id); }
@@ -416,8 +442,10 @@
     chartPage = 0;
     timelinePage = 0;
     render(data);
+    const cleanCount = cleanData(data).filings.length;
+    const excludedCount = data.filings.length - cleanCount;
     $("dataLabel").textContent = sourceName === "filings.json" ? "Test fixture" : "Uploaded data";
-    setStatus(`Loaded ${data.filings.length.toLocaleString("en-IN")} filing(s) from ${sourceName}.`);
+    setStatus(`Loaded ${cleanCount.toLocaleString("en-IN")} clean filing(s) from ${sourceName}.${excludedCount ? ` ${excludedCount.toLocaleString("en-IN")} anomalous or duplicate record(s) excluded from the dashboard and shown in audits.` : ""}`);
   }
   async function loadFile(file) {
     $("fileName").textContent = file.name;
@@ -454,6 +482,6 @@
     loadFixture();
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { parseDate, parseFinancialYear, toLakhs, validateSupported, inferMapping, applyMapping, buildFindings, coverageYears, filingYear, getAccounts, selectAccounts };
+    module.exports = { parseDate, parseFinancialYear, toLakhs, validateSupported, inferMapping, applyMapping, cleanData, buildFindings, coverageYears, filingYear, getAccounts, selectAccounts };
   }
 })();
