@@ -1,0 +1,14 @@
+{
+  "company": "Unknown Unit Example",
+  "filings": [
+    {
+      "id": "U-001",
+      "form": "Accounts",
+      "filed": "2024-10-30",
+      "financial_year": "2023-24",
+      "unit": "thousands",
+      "revenue": 120500,
+      "profit": 8500
+    }
+  ]
+}

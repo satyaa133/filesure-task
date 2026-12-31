@@ -1,0 +1,2256 @@
+{
+  "company": "Large Dataset Test Company",
+  "filings": [
+    {
+      "id": "L-0001",
+      "form": "Accounts",
+      "filed": "1801-10-30",
+      "financial_year": "1800-01",
+      "unit": "lakhs",
+      "revenue": 100.0,
+      "profit": 10.0
+    },
+    {
+      "id": "L-0002",
+      "form": "Accounts",
+      "filed": "1802-10-30",
+      "financial_year": "1801-02",
+      "unit": "lakhs",
+      "revenue": 102.5,
+      "profit": 10.25
+    },
+    {
+      "id": "L-0003",
+      "form": "Accounts",
+      "filed": "1803-10-30",
+      "financial_year": "1802-03",
+      "unit": "lakhs",
+      "revenue": 105.0,
+      "profit": 10.5
+    },
+    {
+      "id": "L-0004",
+      "form": "Accounts",
+      "filed": "1804-10-30",
+      "financial_year": "1803-04",
+      "unit": "lakhs",
+      "revenue": 107.5,
+      "profit": 10.75
+    },
+    {
+      "id": "L-0005",
+      "form": "Accounts",
+      "filed": "1805-10-30",
+      "financial_year": "1804-05",
+      "unit": "lakhs",
+      "revenue": 110.0,
+      "profit": 11.0
+    },
+    {
+      "id": "L-0006",
+      "form": "Accounts",
+      "filed": "1806-10-30",
+      "financial_year": "1805-06",
+      "unit": "lakhs",
+      "revenue": 112.5,
+      "profit": 11.25
+    },
+    {
+      "id": "L-0007",
+      "form": "Accounts",
+      "filed": "1807-10-30",
+      "financial_year": "1806-07",
+      "unit": "lakhs",
+      "revenue": 115.0,
+      "profit": 11.5
+    },
+    {
+      "id": "L-0008",
+      "form": "Accounts",
+      "filed": "1808-10-30",
+      "financial_year": "1807-08",
+      "unit": "lakhs",
+      "revenue": 117.5,
+      "profit": 11.75
+    },
+    {
+      "id": "L-0009",
+      "form": "Accounts",
+      "filed": "1809-10-30",
+      "financial_year": "1808-09",
+      "unit": "lakhs",
+      "revenue": 120.0,
+      "profit": 12.0
+    },
+    {
+      "id": "L-0010",
+      "form": "Accounts",
+      "filed": "1810-10-30",
+      "financial_year": "1809-10",
+      "unit": "lakhs",
+      "revenue": 122.5,
+      "profit": 12.25
+    },
+    {
+      "id": "L-0011",
+      "form": "Accounts",
+      "filed": "1811-10-30",
+      "financial_year": "1810-11",
+      "unit": "lakhs",
+      "revenue": 125.0,
+      "profit": 12.5
+    },
+    {
+      "id": "L-0012",
+      "form": "Accounts",
+      "filed": "1812-10-30",
+      "financial_year": "1811-12",
+      "unit": "lakhs",
+      "revenue": 127.5,
+      "profit": 12.75
+    },
+    {
+      "id": "L-0013",
+      "form": "Accounts",
+      "filed": "1813-10-30",
+      "financial_year": "1812-13",
+      "unit": "lakhs",
+      "revenue": 130.0,
+      "profit": 13.0
+    },
+    {
+      "id": "L-0014",
+      "form": "Accounts",
+      "filed": "1814-10-30",
+      "financial_year": "1813-14",
+      "unit": "lakhs",
+      "revenue": 132.5,
+      "profit": 13.25
+    },
+    {
+      "id": "L-0015",
+      "form": "Accounts",
+      "filed": "1815-10-30",
+      "financial_year": "1814-15",
+      "unit": "lakhs",
+      "revenue": 135.0,
+      "profit": 13.5
+    },
+    {
+      "id": "L-0016",
+      "form": "Accounts",
+      "filed": "1816-10-30",
+      "financial_year": "1815-16",
+      "unit": "lakhs",
+      "revenue": 137.5,
+      "profit": 13.75
+    },
+    {
+      "id": "L-0017",
+      "form": "Accounts",
+      "filed": "1817-10-30",
+      "financial_year": "1816-17",
+      "unit": "lakhs",
+      "revenue": 140.0,
+      "profit": 14.0
+    },
+    {
+      "id": "L-0018",
+      "form": "Accounts",
+      "filed": "1818-10-30",
+      "financial_year": "1817-18",
+      "unit": "lakhs",
+      "revenue": 142.5,
+      "profit": 14.25
+    },
+    {
+      "id": "L-0019",
+      "form": "Accounts",
+      "filed": "1819-10-30",
+      "financial_year": "1818-19",
+      "unit": "lakhs",
+      "revenue": 145.0,
+      "profit": 14.5
+    },
+    {
+      "id": "L-0020",
+      "form": "Accounts",
+      "filed": "1820-10-30",
+      "financial_year": "1819-20",
+      "unit": "lakhs",
+      "revenue": 147.5,
+      "profit": 14.75
+    },
+    {
+      "id": "L-0021",
+      "form": "Accounts",
+      "filed": "1821-10-30",
+      "financial_year": "1820-21",
+      "unit": "lakhs",
+      "revenue": 150.0,
+      "profit": 15.0
+    },
+    {
+      "id": "L-0022",
+      "form": "Accounts",
+      "filed": "1822-10-30",
+      "financial_year": "1821-22",
+      "unit": "lakhs",
+      "revenue": 152.5,
+      "profit": 15.25
+    },
+    {
+      "id": "L-0023",
+      "form": "Accounts",
+      "filed": "1823-10-30",
+      "financial_year": "1822-23",
+      "unit": "lakhs",
+      "revenue": 155.0,
+      "profit": 15.5
+    },
+    {
+      "id": "L-0024",
+      "form": "Accounts",
+      "filed": "1824-10-30",
+      "financial_year": "1823-24",
+      "unit": "lakhs",
+      "revenue": 157.5,
+      "profit": 15.75
+    },
+    {
+      "id": "L-0025",
+      "form": "Accounts",
+      "filed": "1825-10-30",
+      "financial_year": "1824-25",
+      "unit": "lakhs",
+      "revenue": 160.0,
+      "profit": 16.0
+    },
+    {
+      "id": "L-0026",
+      "form": "Accounts",
+      "filed": "1826-10-30",
+      "financial_year": "1825-26",
+      "unit": "lakhs",
+      "revenue": 162.5,
+      "profit": 16.25
+    },
+    {
+      "id": "L-0027",
+      "form": "Accounts",
+      "filed": "1827-10-30",
+      "financial_year": "1826-27",
+      "unit": "lakhs",
+      "revenue": 165.0,
+      "profit": 16.5
+    },
+    {
+      "id": "L-0028",
+      "form": "Accounts",
+      "filed": "1828-10-30",
+      "financial_year": "1827-28",
+      "unit": "lakhs",
+      "revenue": 167.5,
+      "profit": 16.75
+    },
+    {
+      "id": "L-0029",
+      "form": "Accounts",
+      "filed": "1829-10-30",
+      "financial_year": "1828-29",
+      "unit": "lakhs",
+      "revenue": 170.0,
+      "profit": 17.0
+    },
+    {
+      "id": "L-0030",
+      "form": "Accounts",
+      "filed": "1830-10-30",
+      "financial_year": "1829-30",
+      "unit": "lakhs",
+      "revenue": 172.5,
+      "profit": 17.25
+    },
+    {
+      "id": "L-0031",
+      "form": "Accounts",
+      "filed": "1831-10-30",
+      "financial_year": "1830-31",
+      "unit": "lakhs",
+      "revenue": 175.0,
+      "profit": 17.5
+    },
+    {
+      "id": "L-0032",
+      "form": "Accounts",
+      "filed": "1832-10-30",
+      "financial_year": "1831-32",
+      "unit": "lakhs",
+      "revenue": 177.5,
+      "profit": 17.75
+    },
+    {
+      "id": "L-0033",
+      "form": "Accounts",
+      "filed": "1833-10-30",
+      "financial_year": "1832-33",
+      "unit": "lakhs",
+      "revenue": 180.0,
+      "profit": 18.0
+    },
+    {
+      "id": "L-0034",
+      "form": "Accounts",
+      "filed": "1834-10-30",
+      "financial_year": "1833-34",
+      "unit": "lakhs",
+      "revenue": 182.5,
+      "profit": 18.25
+    },
+    {
+      "id": "L-0035",
+      "form": "Accounts",
+      "filed": "1835-10-30",
+      "financial_year": "1834-35",
+      "unit": "lakhs",
+      "revenue": 185.0,
+      "profit": 18.5
+    },
+    {
+      "id": "L-0036",
+      "form": "Accounts",
+      "filed": "1836-10-30",
+      "financial_year": "1835-36",
+      "unit": "lakhs",
+      "revenue": 187.5,
+      "profit": 18.75
+    },
+    {
+      "id": "L-0037",
+      "form": "Accounts",
+      "filed": "1837-10-30",
+      "financial_year": "1836-37",
+      "unit": "lakhs",
+      "revenue": 190.0,
+      "profit": 19.0
+    },
+    {
+      "id": "L-0038",
+      "form": "Accounts",
+      "filed": "1838-10-30",
+      "financial_year": "1837-38",
+      "unit": "lakhs",
+      "revenue": 192.5,
+      "profit": 19.25
+    },
+    {
+      "id": "L-0039",
+      "form": "Accounts",
+      "filed": "1839-10-30",
+      "financial_year": "1838-39",
+      "unit": "lakhs",
+      "revenue": 195.0,
+      "profit": 19.5
+    },
+    {
+      "id": "L-0040",
+      "form": "Accounts",
+      "filed": "1840-10-30",
+      "financial_year": "1839-40",
+      "unit": "lakhs",
+      "revenue": 197.5,
+      "profit": 19.75
+    },
+    {
+      "id": "L-0041",
+      "form": "Accounts",
+      "filed": "1841-10-30",
+      "financial_year": "1840-41",
+      "unit": "lakhs",
+      "revenue": 200.0,
+      "profit": 20.0
+    },
+    {
+      "id": "L-0042",
+      "form": "Accounts",
+      "filed": "1842-10-30",
+      "financial_year": "1841-42",
+      "unit": "lakhs",
+      "revenue": 202.5,
+      "profit": 20.25
+    },
+    {
+      "id": "L-0043",
+      "form": "Accounts",
+      "filed": "1843-10-30",
+      "financial_year": "1842-43",
+      "unit": "lakhs",
+      "revenue": 205.0,
+      "profit": 20.5
+    },
+    {
+      "id": "L-0044",
+      "form": "Accounts",
+      "filed": "1844-10-30",
+      "financial_year": "1843-44",
+      "unit": "lakhs",
+      "revenue": 207.5,
+      "profit": 20.75
+    },
+    {
+      "id": "L-0045",
+      "form": "Accounts",
+      "filed": "1845-10-30",
+      "financial_year": "1844-45",
+      "unit": "lakhs",
+      "revenue": 210.0,
+      "profit": 21.0
+    },
+    {
+      "id": "L-0046",
+      "form": "Accounts",
+      "filed": "1846-10-30",
+      "financial_year": "1845-46",
+      "unit": "lakhs",
+      "revenue": 212.5,
+      "profit": 21.25
+    },
+    {
+      "id": "L-0047",
+      "form": "Accounts",
+      "filed": "1847-10-30",
+      "financial_year": "1846-47",
+      "unit": "lakhs",
+      "revenue": 215.0,
+      "profit": 21.5
+    },
+    {
+      "id": "L-0048",
+      "form": "Accounts",
+      "filed": "1848-10-30",
+      "financial_year": "1847-48",
+      "unit": "lakhs",
+      "revenue": 217.5,
+      "profit": 21.75
+    },
+    {
+      "id": "L-0049",
+      "form": "Accounts",
+      "filed": "1849-10-30",
+      "financial_year": "1848-49",
+      "unit": "lakhs",
+      "revenue": 220.0,
+      "profit": 22.0
+    },
+    {
+      "id": "L-0050",
+      "form": "Accounts",
+      "filed": "1850-10-30",
+      "financial_year": "1849-50",
+      "unit": "lakhs",
+      "revenue": 222.5,
+      "profit": 22.25
+    },
+    {
+      "id": "L-0051",
+      "form": "Accounts",
+      "filed": "1851-10-30",
+      "financial_year": "1850-51",
+      "unit": "lakhs",
+      "revenue": 225.0,
+      "profit": 22.5
+    },
+    {
+      "id": "L-0052",
+      "form": "Accounts",
+      "filed": "1852-10-30",
+      "financial_year": "1851-52",
+      "unit": "lakhs",
+      "revenue": 227.5,
+      "profit": 22.75
+    },
+    {
+      "id": "L-0053",
+      "form": "Accounts",
+      "filed": "1853-10-30",
+      "financial_year": "1852-53",
+      "unit": "lakhs",
+      "revenue": 230.0,
+      "profit": 23.0
+    },
+    {
+      "id": "L-0054",
+      "form": "Accounts",
+      "filed": "1854-10-30",
+      "financial_year": "1853-54",
+      "unit": "lakhs",
+      "revenue": 232.5,
+      "profit": 23.25
+    },
+    {
+      "id": "L-0055",
+      "form": "Accounts",
+      "filed": "1855-10-30",
+      "financial_year": "1854-55",
+      "unit": "lakhs",
+      "revenue": 235.0,
+      "profit": 23.5
+    },
+    {
+      "id": "L-0056",
+      "form": "Accounts",
+      "filed": "1856-10-30",
+      "financial_year": "1855-56",
+      "unit": "lakhs",
+      "revenue": 237.5,
+      "profit": 23.75
+    },
+    {
+      "id": "L-0057",
+      "form": "Accounts",
+      "filed": "1857-10-30",
+      "financial_year": "1856-57",
+      "unit": "lakhs",
+      "revenue": 240.0,
+      "profit": 24.0
+    },
+    {
+      "id": "L-0058",
+      "form": "Accounts",
+      "filed": "1858-10-30",
+      "financial_year": "1857-58",
+      "unit": "lakhs",
+      "revenue": 242.5,
+      "profit": 24.25
+    },
+    {
+      "id": "L-0059",
+      "form": "Accounts",
+      "filed": "1859-10-30",
+      "financial_year": "1858-59",
+      "unit": "lakhs",
+      "revenue": 245.0,
+      "profit": 24.5
+    },
+    {
+      "id": "L-0060",
+      "form": "Accounts",
+      "filed": "1860-10-30",
+      "financial_year": "1859-60",
+      "unit": "lakhs",
+      "revenue": 247.5,
+      "profit": 24.75
+    },
+    {
+      "id": "L-0061",
+      "form": "Accounts",
+      "filed": "1861-10-30",
+      "financial_year": "1860-61",
+      "unit": "lakhs",
+      "revenue": 250.0,
+      "profit": 25.0
+    },
+    {
+      "id": "L-0062",
+      "form": "Accounts",
+      "filed": "1862-10-30",
+      "financial_year": "1861-62",
+      "unit": "lakhs",
+      "revenue": 252.5,
+      "profit": 25.25
+    },
+    {
+      "id": "L-0063",
+      "form": "Accounts",
+      "filed": "1863-10-30",
+      "financial_year": "1862-63",
+      "unit": "lakhs",
+      "revenue": 255.0,
+      "profit": 25.5
+    },
+    {
+      "id": "L-0064",
+      "form": "Accounts",
+      "filed": "1864-10-30",
+      "financial_year": "1863-64",
+      "unit": "lakhs",
+      "revenue": 257.5,
+      "profit": 25.75
+    },
+    {
+      "id": "L-0065",
+      "form": "Accounts",
+      "filed": "1865-10-30",
+      "financial_year": "1864-65",
+      "unit": "lakhs",
+      "revenue": 260.0,
+      "profit": 26.0
+    },
+    {
+      "id": "L-0066",
+      "form": "Accounts",
+      "filed": "1866-10-30",
+      "financial_year": "1865-66",
+      "unit": "lakhs",
+      "revenue": 262.5,
+      "profit": 26.25
+    },
+    {
+      "id": "L-0067",
+      "form": "Accounts",
+      "filed": "1867-10-30",
+      "financial_year": "1866-67",
+      "unit": "lakhs",
+      "revenue": 265.0,
+      "profit": 26.5
+    },
+    {
+      "id": "L-0068",
+      "form": "Accounts",
+      "filed": "1868-10-30",
+      "financial_year": "1867-68",
+      "unit": "lakhs",
+      "revenue": 267.5,
+      "profit": 26.75
+    },
+    {
+      "id": "L-0069",
+      "form": "Accounts",
+      "filed": "1869-10-30",
+      "financial_year": "1868-69",
+      "unit": "lakhs",
+      "revenue": 270.0,
+      "profit": 27.0
+    },
+    {
+      "id": "L-0070",
+      "form": "Accounts",
+      "filed": "1870-10-30",
+      "financial_year": "1869-70",
+      "unit": "lakhs",
+      "revenue": 272.5,
+      "profit": 27.25
+    },
+    {
+      "id": "L-0071",
+      "form": "Accounts",
+      "filed": "1871-10-30",
+      "financial_year": "1870-71",
+      "unit": "lakhs",
+      "revenue": 275.0,
+      "profit": 27.5
+    },
+    {
+      "id": "L-0072",
+      "form": "Accounts",
+      "filed": "1872-10-30",
+      "financial_year": "1871-72",
+      "unit": "lakhs",
+      "revenue": 277.5,
+      "profit": 27.75
+    },
+    {
+      "id": "L-0073",
+      "form": "Accounts",
+      "filed": "1873-10-30",
+      "financial_year": "1872-73",
+      "unit": "lakhs",
+      "revenue": 280.0,
+      "profit": 28.0
+    },
+    {
+      "id": "L-0074",
+      "form": "Accounts",
+      "filed": "1874-10-30",
+      "financial_year": "1873-74",
+      "unit": "lakhs",
+      "revenue": 282.5,
+      "profit": 28.25
+    },
+    {
+      "id": "L-0075",
+      "form": "Accounts",
+      "filed": "1875-10-30",
+      "financial_year": "1874-75",
+      "unit": "lakhs",
+      "revenue": 285.0,
+      "profit": 28.5
+    },
+    {
+      "id": "L-0076",
+      "form": "Accounts",
+      "filed": "1876-10-30",
+      "financial_year": "1875-76",
+      "unit": "lakhs",
+      "revenue": 287.5,
+      "profit": 28.75
+    },
+    {
+      "id": "L-0077",
+      "form": "Accounts",
+      "filed": "1877-10-30",
+      "financial_year": "1876-77",
+      "unit": "lakhs",
+      "revenue": 290.0,
+      "profit": 29.0
+    },
+    {
+      "id": "L-0078",
+      "form": "Accounts",
+      "filed": "1878-10-30",
+      "financial_year": "1877-78",
+      "unit": "lakhs",
+      "revenue": 292.5,
+      "profit": 29.25
+    },
+    {
+      "id": "L-0079",
+      "form": "Accounts",
+      "filed": "1879-10-30",
+      "financial_year": "1878-79",
+      "unit": "lakhs",
+      "revenue": 295.0,
+      "profit": 29.5
+    },
+    {
+      "id": "L-0080",
+      "form": "Accounts",
+      "filed": "1880-10-30",
+      "financial_year": "1879-80",
+      "unit": "lakhs",
+      "revenue": 297.5,
+      "profit": 29.75
+    },
+    {
+      "id": "L-0081",
+      "form": "Accounts",
+      "filed": "1881-10-30",
+      "financial_year": "1880-81",
+      "unit": "lakhs",
+      "revenue": 300.0,
+      "profit": 30.0
+    },
+    {
+      "id": "L-0082",
+      "form": "Accounts",
+      "filed": "1882-10-30",
+      "financial_year": "1881-82",
+      "unit": "lakhs",
+      "revenue": 302.5,
+      "profit": 30.25
+    },
+    {
+      "id": "L-0083",
+      "form": "Accounts",
+      "filed": "1883-10-30",
+      "financial_year": "1882-83",
+      "unit": "lakhs",
+      "revenue": 305.0,
+      "profit": 30.5
+    },
+    {
+      "id": "L-0084",
+      "form": "Accounts",
+      "filed": "1884-10-30",
+      "financial_year": "1883-84",
+      "unit": "lakhs",
+      "revenue": 307.5,
+      "profit": 30.75
+    },
+    {
+      "id": "L-0085",
+      "form": "Accounts",
+      "filed": "1885-10-30",
+      "financial_year": "1884-85",
+      "unit": "lakhs",
+      "revenue": 310.0,
+      "profit": 31.0
+    },
+    {
+      "id": "L-0086",
+      "form": "Accounts",
+      "filed": "1886-10-30",
+      "financial_year": "1885-86",
+      "unit": "lakhs",
+      "revenue": 312.5,
+      "profit": 31.25
+    },
+    {
+      "id": "L-0087",
+      "form": "Accounts",
+      "filed": "1887-10-30",
+      "financial_year": "1886-87",
+      "unit": "lakhs",
+      "revenue": 315.0,
+      "profit": 31.5
+    },
+    {
+      "id": "L-0088",
+      "form": "Accounts",
+      "filed": "1888-10-30",
+      "financial_year": "1887-88",
+      "unit": "lakhs",
+      "revenue": 317.5,
+      "profit": 31.75
+    },
+    {
+      "id": "L-0089",
+      "form": "Accounts",
+      "filed": "1889-10-30",
+      "financial_year": "1888-89",
+      "unit": "lakhs",
+      "revenue": 320.0,
+      "profit": 32.0
+    },
+    {
+      "id": "L-0090",
+      "form": "Accounts",
+      "filed": "1890-10-30",
+      "financial_year": "1889-90",
+      "unit": "lakhs",
+      "revenue": 322.5,
+      "profit": 32.25
+    },
+    {
+      "id": "L-0091",
+      "form": "Accounts",
+      "filed": "1891-10-30",
+      "financial_year": "1890-91",
+      "unit": "lakhs",
+      "revenue": 325.0,
+      "profit": 32.5
+    },
+    {
+      "id": "L-0092",
+      "form": "Accounts",
+      "filed": "1892-10-30",
+      "financial_year": "1891-92",
+      "unit": "lakhs",
+      "revenue": 327.5,
+      "profit": 32.75
+    },
+    {
+      "id": "L-0093",
+      "form": "Accounts",
+      "filed": "1893-10-30",
+      "financial_year": "1892-93",
+      "unit": "lakhs",
+      "revenue": 330.0,
+      "profit": 33.0
+    },
+    {
+      "id": "L-0094",
+      "form": "Accounts",
+      "filed": "1894-10-30",
+      "financial_year": "1893-94",
+      "unit": "lakhs",
+      "revenue": 332.5,
+      "profit": 33.25
+    },
+    {
+      "id": "L-0095",
+      "form": "Accounts",
+      "filed": "1895-10-30",
+      "financial_year": "1894-95",
+      "unit": "lakhs",
+      "revenue": 335.0,
+      "profit": 33.5
+    },
+    {
+      "id": "L-0096",
+      "form": "Accounts",
+      "filed": "1896-10-30",
+      "financial_year": "1895-96",
+      "unit": "lakhs",
+      "revenue": 337.5,
+      "profit": 33.75
+    },
+    {
+      "id": "L-0097",
+      "form": "Accounts",
+      "filed": "1897-10-30",
+      "financial_year": "1896-97",
+      "unit": "lakhs",
+      "revenue": 340.0,
+      "profit": 34.0
+    },
+    {
+      "id": "L-0098",
+      "form": "Accounts",
+      "filed": "1898-10-30",
+      "financial_year": "1897-98",
+      "unit": "lakhs",
+      "revenue": 342.5,
+      "profit": 34.25
+    },
+    {
+      "id": "L-0099",
+      "form": "Accounts",
+      "filed": "1899-10-30",
+      "financial_year": "1898-99",
+      "unit": "lakhs",
+      "revenue": 345.0,
+      "profit": 34.5
+    },
+    {
+      "id": "L-0100",
+      "form": "Accounts",
+      "filed": "1900-10-30",
+      "financial_year": "1899-00",
+      "unit": "lakhs",
+      "revenue": 347.5,
+      "profit": 34.75
+    },
+    {
+      "id": "L-0101",
+      "form": "Accounts",
+      "filed": "1901-10-30",
+      "financial_year": "1900-01",
+      "unit": "lakhs",
+      "revenue": 350.0,
+      "profit": 35.0
+    },
+    {
+      "id": "L-0102",
+      "form": "Accounts",
+      "filed": "1902-10-30",
+      "financial_year": "1901-02",
+      "unit": "lakhs",
+      "revenue": 352.5,
+      "profit": 35.25
+    },
+    {
+      "id": "L-0103",
+      "form": "Accounts",
+      "filed": "1903-10-30",
+      "financial_year": "1902-03",
+      "unit": "lakhs",
+      "revenue": 355.0,
+      "profit": 35.5
+    },
+    {
+      "id": "L-0104",
+      "form": "Accounts",
+      "filed": "1904-10-30",
+      "financial_year": "1903-04",
+      "unit": "lakhs",
+      "revenue": 357.5,
+      "profit": 35.75
+    },
+    {
+      "id": "L-0105",
+      "form": "Accounts",
+      "filed": "1905-10-30",
+      "financial_year": "1904-05",
+      "unit": "lakhs",
+      "revenue": 360.0,
+      "profit": 36.0
+    },
+    {
+      "id": "L-0106",
+      "form": "Accounts",
+      "filed": "1906-10-30",
+      "financial_year": "1905-06",
+      "unit": "lakhs",
+      "revenue": 362.5,
+      "profit": 36.25
+    },
+    {
+      "id": "L-0107",
+      "form": "Accounts",
+      "filed": "1907-10-30",
+      "financial_year": "1906-07",
+      "unit": "lakhs",
+      "revenue": 365.0,
+      "profit": 36.5
+    },
+    {
+      "id": "L-0108",
+      "form": "Accounts",
+      "filed": "1908-10-30",
+      "financial_year": "1907-08",
+      "unit": "lakhs",
+      "revenue": 367.5,
+      "profit": 36.75
+    },
+    {
+      "id": "L-0109",
+      "form": "Accounts",
+      "filed": "1909-10-30",
+      "financial_year": "1908-09",
+      "unit": "lakhs",
+      "revenue": 370.0,
+      "profit": 37.0
+    },
+    {
+      "id": "L-0110",
+      "form": "Accounts",
+      "filed": "1910-10-30",
+      "financial_year": "1909-10",
+      "unit": "lakhs",
+      "revenue": 372.5,
+      "profit": 37.25
+    },
+    {
+      "id": "L-0111",
+      "form": "Accounts",
+      "filed": "1911-10-30",
+      "financial_year": "1910-11",
+      "unit": "lakhs",
+      "revenue": 375.0,
+      "profit": 37.5
+    },
+    {
+      "id": "L-0112",
+      "form": "Accounts",
+      "filed": "1912-10-30",
+      "financial_year": "1911-12",
+      "unit": "lakhs",
+      "revenue": 377.5,
+      "profit": 37.75
+    },
+    {
+      "id": "L-0113",
+      "form": "Accounts",
+      "filed": "1913-10-30",
+      "financial_year": "1912-13",
+      "unit": "lakhs",
+      "revenue": 380.0,
+      "profit": 38.0
+    },
+    {
+      "id": "L-0114",
+      "form": "Accounts",
+      "filed": "1914-10-30",
+      "financial_year": "1913-14",
+      "unit": "lakhs",
+      "revenue": 382.5,
+      "profit": 38.25
+    },
+    {
+      "id": "L-0115",
+      "form": "Accounts",
+      "filed": "1915-10-30",
+      "financial_year": "1914-15",
+      "unit": "lakhs",
+      "revenue": 385.0,
+      "profit": 38.5
+    },
+    {
+      "id": "L-0116",
+      "form": "Accounts",
+      "filed": "1916-10-30",
+      "financial_year": "1915-16",
+      "unit": "lakhs",
+      "revenue": 387.5,
+      "profit": 38.75
+    },
+    {
+      "id": "L-0117",
+      "form": "Accounts",
+      "filed": "1917-10-30",
+      "financial_year": "1916-17",
+      "unit": "lakhs",
+      "revenue": 390.0,
+      "profit": 39.0
+    },
+    {
+      "id": "L-0118",
+      "form": "Accounts",
+      "filed": "1918-10-30",
+      "financial_year": "1917-18",
+      "unit": "lakhs",
+      "revenue": 392.5,
+      "profit": 39.25
+    },
+    {
+      "id": "L-0119",
+      "form": "Accounts",
+      "filed": "1919-10-30",
+      "financial_year": "1918-19",
+      "unit": "lakhs",
+      "revenue": 395.0,
+      "profit": 39.5
+    },
+    {
+      "id": "L-0120",
+      "form": "Accounts",
+      "filed": "1920-10-30",
+      "financial_year": "1919-20",
+      "unit": "lakhs",
+      "revenue": 397.5,
+      "profit": 39.75
+    },
+    {
+      "id": "L-0121",
+      "form": "Accounts",
+      "filed": "1921-10-30",
+      "financial_year": "1920-21",
+      "unit": "lakhs",
+      "revenue": 400.0,
+      "profit": 40.0
+    },
+    {
+      "id": "L-0122",
+      "form": "Accounts",
+      "filed": "1922-10-30",
+      "financial_year": "1921-22",
+      "unit": "lakhs",
+      "revenue": 402.5,
+      "profit": 40.25
+    },
+    {
+      "id": "L-0123",
+      "form": "Accounts",
+      "filed": "1923-10-30",
+      "financial_year": "1922-23",
+      "unit": "lakhs",
+      "revenue": 405.0,
+      "profit": 40.5
+    },
+    {
+      "id": "L-0124",
+      "form": "Accounts",
+      "filed": "1924-10-30",
+      "financial_year": "1923-24",
+      "unit": "lakhs",
+      "revenue": 407.5,
+      "profit": 40.75
+    },
+    {
+      "id": "L-0125",
+      "form": "Accounts",
+      "filed": "1925-10-30",
+      "financial_year": "1924-25",
+      "unit": "lakhs",
+      "revenue": 410.0,
+      "profit": 41.0
+    },
+    {
+      "id": "L-0126",
+      "form": "Accounts",
+      "filed": "1926-10-30",
+      "financial_year": "1925-26",
+      "unit": "lakhs",
+      "revenue": 412.5,
+      "profit": 41.25
+    },
+    {
+      "id": "L-0127",
+      "form": "Accounts",
+      "filed": "1927-10-30",
+      "financial_year": "1926-27",
+      "unit": "lakhs",
+      "revenue": 415.0,
+      "profit": 41.5
+    },
+    {
+      "id": "L-0128",
+      "form": "Accounts",
+      "filed": "1928-10-30",
+      "financial_year": "1927-28",
+      "unit": "lakhs",
+      "revenue": 417.5,
+      "profit": 41.75
+    },
+    {
+      "id": "L-0129",
+      "form": "Accounts",
+      "filed": "1929-10-30",
+      "financial_year": "1928-29",
+      "unit": "lakhs",
+      "revenue": 420.0,
+      "profit": 42.0
+    },
+    {
+      "id": "L-0130",
+      "form": "Accounts",
+      "filed": "1930-10-30",
+      "financial_year": "1929-30",
+      "unit": "lakhs",
+      "revenue": 422.5,
+      "profit": 42.25
+    },
+    {
+      "id": "L-0131",
+      "form": "Accounts",
+      "filed": "1931-10-30",
+      "financial_year": "1930-31",
+      "unit": "lakhs",
+      "revenue": 425.0,
+      "profit": 42.5
+    },
+    {
+      "id": "L-0132",
+      "form": "Accounts",
+      "filed": "1932-10-30",
+      "financial_year": "1931-32",
+      "unit": "lakhs",
+      "revenue": 427.5,
+      "profit": 42.75
+    },
+    {
+      "id": "L-0133",
+      "form": "Accounts",
+      "filed": "1933-10-30",
+      "financial_year": "1932-33",
+      "unit": "lakhs",
+      "revenue": 430.0,
+      "profit": 43.0
+    },
+    {
+      "id": "L-0134",
+      "form": "Accounts",
+      "filed": "1934-10-30",
+      "financial_year": "1933-34",
+      "unit": "lakhs",
+      "revenue": 432.5,
+      "profit": 43.25
+    },
+    {
+      "id": "L-0135",
+      "form": "Accounts",
+      "filed": "1935-10-30",
+      "financial_year": "1934-35",
+      "unit": "lakhs",
+      "revenue": 435.0,
+      "profit": 43.5
+    },
+    {
+      "id": "L-0136",
+      "form": "Accounts",
+      "filed": "1936-10-30",
+      "financial_year": "1935-36",
+      "unit": "lakhs",
+      "revenue": 437.5,
+      "profit": 43.75
+    },
+    {
+      "id": "L-0137",
+      "form": "Accounts",
+      "filed": "1937-10-30",
+      "financial_year": "1936-37",
+      "unit": "lakhs",
+      "revenue": 440.0,
+      "profit": 44.0
+    },
+    {
+      "id": "L-0138",
+      "form": "Accounts",
+      "filed": "1938-10-30",
+      "financial_year": "1937-38",
+      "unit": "lakhs",
+      "revenue": 442.5,
+      "profit": 44.25
+    },
+    {
+      "id": "L-0139",
+      "form": "Accounts",
+      "filed": "1939-10-30",
+      "financial_year": "1938-39",
+      "unit": "lakhs",
+      "revenue": 445.0,
+      "profit": 44.5
+    },
+    {
+      "id": "L-0140",
+      "form": "Accounts",
+      "filed": "1940-10-30",
+      "financial_year": "1939-40",
+      "unit": "lakhs",
+      "revenue": 447.5,
+      "profit": 44.75
+    },
+    {
+      "id": "L-0141",
+      "form": "Accounts",
+      "filed": "1941-10-30",
+      "financial_year": "1940-41",
+      "unit": "lakhs",
+      "revenue": 450.0,
+      "profit": 45.0
+    },
+    {
+      "id": "L-0142",
+      "form": "Accounts",
+      "filed": "1942-10-30",
+      "financial_year": "1941-42",
+      "unit": "lakhs",
+      "revenue": 452.5,
+      "profit": 45.25
+    },
+    {
+      "id": "L-0143",
+      "form": "Accounts",
+      "filed": "1943-10-30",
+      "financial_year": "1942-43",
+      "unit": "lakhs",
+      "revenue": 455.0,
+      "profit": 45.5
+    },
+    {
+      "id": "L-0144",
+      "form": "Accounts",
+      "filed": "1944-10-30",
+      "financial_year": "1943-44",
+      "unit": "lakhs",
+      "revenue": 457.5,
+      "profit": 45.75
+    },
+    {
+      "id": "L-0145",
+      "form": "Accounts",
+      "filed": "1945-10-30",
+      "financial_year": "1944-45",
+      "unit": "lakhs",
+      "revenue": 460.0,
+      "profit": 46.0
+    },
+    {
+      "id": "L-0146",
+      "form": "Accounts",
+      "filed": "1946-10-30",
+      "financial_year": "1945-46",
+      "unit": "lakhs",
+      "revenue": 462.5,
+      "profit": 46.25
+    },
+    {
+      "id": "L-0147",
+      "form": "Accounts",
+      "filed": "1947-10-30",
+      "financial_year": "1946-47",
+      "unit": "lakhs",
+      "revenue": 465.0,
+      "profit": 46.5
+    },
+    {
+      "id": "L-0148",
+      "form": "Accounts",
+      "filed": "1948-10-30",
+      "financial_year": "1947-48",
+      "unit": "lakhs",
+      "revenue": 467.5,
+      "profit": 46.75
+    },
+    {
+      "id": "L-0149",
+      "form": "Accounts",
+      "filed": "1949-10-30",
+      "financial_year": "1948-49",
+      "unit": "lakhs",
+      "revenue": 470.0,
+      "profit": 47.0
+    },
+    {
+      "id": "L-0150",
+      "form": "Accounts",
+      "filed": "1950-10-30",
+      "financial_year": "1949-50",
+      "unit": "lakhs",
+      "revenue": 472.5,
+      "profit": 47.25
+    },
+    {
+      "id": "L-0151",
+      "form": "Accounts",
+      "filed": "1951-10-30",
+      "financial_year": "1950-51",
+      "unit": "lakhs",
+      "revenue": 475.0,
+      "profit": 47.5
+    },
+    {
+      "id": "L-0152",
+      "form": "Accounts",
+      "filed": "1952-10-30",
+      "financial_year": "1951-52",
+      "unit": "lakhs",
+      "revenue": 477.5,
+      "profit": 47.75
+    },
+    {
+      "id": "L-0153",
+      "form": "Accounts",
+      "filed": "1953-10-30",
+      "financial_year": "1952-53",
+      "unit": "lakhs",
+      "revenue": 480.0,
+      "profit": 48.0
+    },
+    {
+      "id": "L-0154",
+      "form": "Accounts",
+      "filed": "1954-10-30",
+      "financial_year": "1953-54",
+      "unit": "lakhs",
+      "revenue": 482.5,
+      "profit": 48.25
+    },
+    {
+      "id": "L-0155",
+      "form": "Accounts",
+      "filed": "1955-10-30",
+      "financial_year": "1954-55",
+      "unit": "lakhs",
+      "revenue": 485.0,
+      "profit": 48.5
+    },
+    {
+      "id": "L-0156",
+      "form": "Accounts",
+      "filed": "1956-10-30",
+      "financial_year": "1955-56",
+      "unit": "lakhs",
+      "revenue": 487.5,
+      "profit": 48.75
+    },
+    {
+      "id": "L-0157",
+      "form": "Accounts",
+      "filed": "1957-10-30",
+      "financial_year": "1956-57",
+      "unit": "lakhs",
+      "revenue": 490.0,
+      "profit": 49.0
+    },
+    {
+      "id": "L-0158",
+      "form": "Accounts",
+      "filed": "1958-10-30",
+      "financial_year": "1957-58",
+      "unit": "lakhs",
+      "revenue": 492.5,
+      "profit": 49.25
+    },
+    {
+      "id": "L-0159",
+      "form": "Accounts",
+      "filed": "1959-10-30",
+      "financial_year": "1958-59",
+      "unit": "lakhs",
+      "revenue": 495.0,
+      "profit": 49.5
+    },
+    {
+      "id": "L-0160",
+      "form": "Accounts",
+      "filed": "1960-10-30",
+      "financial_year": "1959-60",
+      "unit": "lakhs",
+      "revenue": 497.5,
+      "profit": 49.75
+    },
+    {
+      "id": "L-0161",
+      "form": "Accounts",
+      "filed": "1961-10-30",
+      "financial_year": "1960-61",
+      "unit": "lakhs",
+      "revenue": 500.0,
+      "profit": 50.0
+    },
+    {
+      "id": "L-0162",
+      "form": "Accounts",
+      "filed": "1962-10-30",
+      "financial_year": "1961-62",
+      "unit": "lakhs",
+      "revenue": 502.5,
+      "profit": 50.25
+    },
+    {
+      "id": "L-0163",
+      "form": "Accounts",
+      "filed": "1963-10-30",
+      "financial_year": "1962-63",
+      "unit": "lakhs",
+      "revenue": 505.0,
+      "profit": 50.5
+    },
+    {
+      "id": "L-0164",
+      "form": "Accounts",
+      "filed": "1964-10-30",
+      "financial_year": "1963-64",
+      "unit": "lakhs",
+      "revenue": 507.5,
+      "profit": 50.75
+    },
+    {
+      "id": "L-0165",
+      "form": "Accounts",
+      "filed": "1965-10-30",
+      "financial_year": "1964-65",
+      "unit": "lakhs",
+      "revenue": 510.0,
+      "profit": 51.0
+    },
+    {
+      "id": "L-0166",
+      "form": "Accounts",
+      "filed": "1966-10-30",
+      "financial_year": "1965-66",
+      "unit": "lakhs",
+      "revenue": 512.5,
+      "profit": 51.25
+    },
+    {
+      "id": "L-0167",
+      "form": "Accounts",
+      "filed": "1967-10-30",
+      "financial_year": "1966-67",
+      "unit": "lakhs",
+      "revenue": 515.0,
+      "profit": 51.5
+    },
+    {
+      "id": "L-0168",
+      "form": "Accounts",
+      "filed": "1968-10-30",
+      "financial_year": "1967-68",
+      "unit": "lakhs",
+      "revenue": 517.5,
+      "profit": 51.75
+    },
+    {
+      "id": "L-0169",
+      "form": "Accounts",
+      "filed": "1969-10-30",
+      "financial_year": "1968-69",
+      "unit": "lakhs",
+      "revenue": 520.0,
+      "profit": 52.0
+    },
+    {
+      "id": "L-0170",
+      "form": "Accounts",
+      "filed": "1970-10-30",
+      "financial_year": "1969-70",
+      "unit": "lakhs",
+      "revenue": 522.5,
+      "profit": 52.25
+    },
+    {
+      "id": "L-0171",
+      "form": "Accounts",
+      "filed": "1971-10-30",
+      "financial_year": "1970-71",
+      "unit": "lakhs",
+      "revenue": 525.0,
+      "profit": 52.5
+    },
+    {
+      "id": "L-0172",
+      "form": "Accounts",
+      "filed": "1972-10-30",
+      "financial_year": "1971-72",
+      "unit": "lakhs",
+      "revenue": 527.5,
+      "profit": 52.75
+    },
+    {
+      "id": "L-0173",
+      "form": "Accounts",
+      "filed": "1973-10-30",
+      "financial_year": "1972-73",
+      "unit": "lakhs",
+      "revenue": 530.0,
+      "profit": 53.0
+    },
+    {
+      "id": "L-0174",
+      "form": "Accounts",
+      "filed": "1974-10-30",
+      "financial_year": "1973-74",
+      "unit": "lakhs",
+      "revenue": 532.5,
+      "profit": 53.25
+    },
+    {
+      "id": "L-0175",
+      "form": "Accounts",
+      "filed": "1975-10-30",
+      "financial_year": "1974-75",
+      "unit": "lakhs",
+      "revenue": 535.0,
+      "profit": 53.5
+    },
+    {
+      "id": "L-0176",
+      "form": "Accounts",
+      "filed": "1976-10-30",
+      "financial_year": "1975-76",
+      "unit": "lakhs",
+      "revenue": 537.5,
+      "profit": 53.75
+    },
+    {
+      "id": "L-0177",
+      "form": "Accounts",
+      "filed": "1977-10-30",
+      "financial_year": "1976-77",
+      "unit": "lakhs",
+      "revenue": 540.0,
+      "profit": 54.0
+    },
+    {
+      "id": "L-0178",
+      "form": "Accounts",
+      "filed": "1978-10-30",
+      "financial_year": "1977-78",
+      "unit": "lakhs",
+      "revenue": 542.5,
+      "profit": 54.25
+    },
+    {
+      "id": "L-0179",
+      "form": "Accounts",
+      "filed": "1979-10-30",
+      "financial_year": "1978-79",
+      "unit": "lakhs",
+      "revenue": 545.0,
+      "profit": 54.5
+    },
+    {
+      "id": "L-0180",
+      "form": "Accounts",
+      "filed": "1980-10-30",
+      "financial_year": "1979-80",
+      "unit": "lakhs",
+      "revenue": 547.5,
+      "profit": 54.75
+    },
+    {
+      "id": "L-0181",
+      "form": "Accounts",
+      "filed": "1981-10-30",
+      "financial_year": "1980-81",
+      "unit": "lakhs",
+      "revenue": 550.0,
+      "profit": 55.0
+    },
+    {
+      "id": "L-0182",
+      "form": "Accounts",
+      "filed": "1982-10-30",
+      "financial_year": "1981-82",
+      "unit": "lakhs",
+      "revenue": 552.5,
+      "profit": 55.25
+    },
+    {
+      "id": "L-0183",
+      "form": "Accounts",
+      "filed": "1983-10-30",
+      "financial_year": "1982-83",
+      "unit": "lakhs",
+      "revenue": 555.0,
+      "profit": 55.5
+    },
+    {
+      "id": "L-0184",
+      "form": "Accounts",
+      "filed": "1984-10-30",
+      "financial_year": "1983-84",
+      "unit": "lakhs",
+      "revenue": 557.5,
+      "profit": 55.75
+    },
+    {
+      "id": "L-0185",
+      "form": "Accounts",
+      "filed": "1985-10-30",
+      "financial_year": "1984-85",
+      "unit": "lakhs",
+      "revenue": 560.0,
+      "profit": 56.0
+    },
+    {
+      "id": "L-0186",
+      "form": "Accounts",
+      "filed": "1986-10-30",
+      "financial_year": "1985-86",
+      "unit": "lakhs",
+      "revenue": 562.5,
+      "profit": 56.25
+    },
+    {
+      "id": "L-0187",
+      "form": "Accounts",
+      "filed": "1987-10-30",
+      "financial_year": "1986-87",
+      "unit": "lakhs",
+      "revenue": 565.0,
+      "profit": 56.5
+    },
+    {
+      "id": "L-0188",
+      "form": "Accounts",
+      "filed": "1988-10-30",
+      "financial_year": "1987-88",
+      "unit": "lakhs",
+      "revenue": 567.5,
+      "profit": 56.75
+    },
+    {
+      "id": "L-0189",
+      "form": "Accounts",
+      "filed": "1989-10-30",
+      "financial_year": "1988-89",
+      "unit": "lakhs",
+      "revenue": 570.0,
+      "profit": 57.0
+    },
+    {
+      "id": "L-0190",
+      "form": "Accounts",
+      "filed": "1990-10-30",
+      "financial_year": "1989-90",
+      "unit": "lakhs",
+      "revenue": 572.5,
+      "profit": 57.25
+    },
+    {
+      "id": "L-0191",
+      "form": "Accounts",
+      "filed": "1991-10-30",
+      "financial_year": "1990-91",
+      "unit": "lakhs",
+      "revenue": 575.0,
+      "profit": 57.5
+    },
+    {
+      "id": "L-0192",
+      "form": "Accounts",
+      "filed": "1992-10-30",
+      "financial_year": "1991-92",
+      "unit": "lakhs",
+      "revenue": 577.5,
+      "profit": 57.75
+    },
+    {
+      "id": "L-0193",
+      "form": "Accounts",
+      "filed": "1993-10-30",
+      "financial_year": "1992-93",
+      "unit": "lakhs",
+      "revenue": 580.0,
+      "profit": 58.0
+    },
+    {
+      "id": "L-0194",
+      "form": "Accounts",
+      "filed": "1994-10-30",
+      "financial_year": "1993-94",
+      "unit": "lakhs",
+      "revenue": 582.5,
+      "profit": 58.25
+    },
+    {
+      "id": "L-0195",
+      "form": "Accounts",
+      "filed": "1995-10-30",
+      "financial_year": "1994-95",
+      "unit": "lakhs",
+      "revenue": 585.0,
+      "profit": 58.5
+    },
+    {
+      "id": "L-0196",
+      "form": "Accounts",
+      "filed": "1996-10-30",
+      "financial_year": "1995-96",
+      "unit": "lakhs",
+      "revenue": 587.5,
+      "profit": 58.75
+    },
+    {
+      "id": "L-0197",
+      "form": "Accounts",
+      "filed": "1997-10-30",
+      "financial_year": "1996-97",
+      "unit": "lakhs",
+      "revenue": 590.0,
+      "profit": 59.0
+    },
+    {
+      "id": "L-0198",
+      "form": "Accounts",
+      "filed": "1998-10-30",
+      "financial_year": "1997-98",
+      "unit": "lakhs",
+      "revenue": 592.5,
+      "profit": 59.25
+    },
+    {
+      "id": "L-0199",
+      "form": "Accounts",
+      "filed": "1999-10-30",
+      "financial_year": "1998-99",
+      "unit": "lakhs",
+      "revenue": 595.0,
+      "profit": 59.5
+    },
+    {
+      "id": "L-0200",
+      "form": "Accounts",
+      "filed": "2000-10-30",
+      "financial_year": "1999-00",
+      "unit": "lakhs",
+      "revenue": 597.5,
+      "profit": 59.75
+    },
+    {
+      "id": "L-0201",
+      "form": "Accounts",
+      "filed": "2001-10-30",
+      "financial_year": "2000-01",
+      "unit": "lakhs",
+      "revenue": 600.0,
+      "profit": 60.0
+    },
+    {
+      "id": "L-0202",
+      "form": "Accounts",
+      "filed": "2002-10-30",
+      "financial_year": "2001-02",
+      "unit": "lakhs",
+      "revenue": 602.5,
+      "profit": 60.25
+    },
+    {
+      "id": "L-0203",
+      "form": "Accounts",
+      "filed": "2003-10-30",
+      "financial_year": "2002-03",
+      "unit": "lakhs",
+      "revenue": 605.0,
+      "profit": 60.5
+    },
+    {
+      "id": "L-0204",
+      "form": "Accounts",
+      "filed": "2004-10-30",
+      "financial_year": "2003-04",
+      "unit": "lakhs",
+      "revenue": 607.5,
+      "profit": 60.75
+    },
+    {
+      "id": "L-0205",
+      "form": "Accounts",
+      "filed": "2005-10-30",
+      "financial_year": "2004-05",
+      "unit": "lakhs",
+      "revenue": 610.0,
+      "profit": 61.0
+    },
+    {
+      "id": "L-0206",
+      "form": "Accounts",
+      "filed": "2006-10-30",
+      "financial_year": "2005-06",
+      "unit": "lakhs",
+      "revenue": 612.5,
+      "profit": 61.25
+    },
+    {
+      "id": "L-0207",
+      "form": "Accounts",
+      "filed": "2007-10-30",
+      "financial_year": "2006-07",
+      "unit": "lakhs",
+      "revenue": 615.0,
+      "profit": 61.5
+    },
+    {
+      "id": "L-0208",
+      "form": "Accounts",
+      "filed": "2008-10-30",
+      "financial_year": "2007-08",
+      "unit": "lakhs",
+      "revenue": 617.5,
+      "profit": 61.75
+    },
+    {
+      "id": "L-0209",
+      "form": "Accounts",
+      "filed": "2009-10-30",
+      "financial_year": "2008-09",
+      "unit": "lakhs",
+      "revenue": 620.0,
+      "profit": 62.0
+    },
+    {
+      "id": "L-0210",
+      "form": "Accounts",
+      "filed": "2010-10-30",
+      "financial_year": "2009-10",
+      "unit": "lakhs",
+      "revenue": 622.5,
+      "profit": 62.25
+    },
+    {
+      "id": "L-0211",
+      "form": "Accounts",
+      "filed": "2011-10-30",
+      "financial_year": "2010-11",
+      "unit": "lakhs",
+      "revenue": 625.0,
+      "profit": 62.5
+    },
+    {
+      "id": "L-0212",
+      "form": "Accounts",
+      "filed": "2012-10-30",
+      "financial_year": "2011-12",
+      "unit": "lakhs",
+      "revenue": 627.5,
+      "profit": 62.75
+    },
+    {
+      "id": "L-0213",
+      "form": "Accounts",
+      "filed": "2013-10-30",
+      "financial_year": "2012-13",
+      "unit": "lakhs",
+      "revenue": 630.0,
+      "profit": 63.0
+    },
+    {
+      "id": "L-0214",
+      "form": "Accounts",
+      "filed": "2014-10-30",
+      "financial_year": "2013-14",
+      "unit": "lakhs",
+      "revenue": 632.5,
+      "profit": 63.25
+    },
+    {
+      "id": "L-0215",
+      "form": "Accounts",
+      "filed": "2015-10-30",
+      "financial_year": "2014-15",
+      "unit": "lakhs",
+      "revenue": 635.0,
+      "profit": 63.5
+    },
+    {
+      "id": "L-0216",
+      "form": "Accounts",
+      "filed": "2016-10-30",
+      "financial_year": "2015-16",
+      "unit": "lakhs",
+      "revenue": 637.5,
+      "profit": 63.75
+    },
+    {
+      "id": "L-0217",
+      "form": "Accounts",
+      "filed": "2017-10-30",
+      "financial_year": "2016-17",
+      "unit": "lakhs",
+      "revenue": 640.0,
+      "profit": 64.0
+    },
+    {
+      "id": "L-0218",
+      "form": "Accounts",
+      "filed": "2018-10-30",
+      "financial_year": "2017-18",
+      "unit": "lakhs",
+      "revenue": 642.5,
+      "profit": 64.25
+    },
+    {
+      "id": "L-0219",
+      "form": "Accounts",
+      "filed": "2019-10-30",
+      "financial_year": "2018-19",
+      "unit": "lakhs",
+      "revenue": 645.0,
+      "profit": 64.5
+    },
+    {
+      "id": "L-0220",
+      "form": "Accounts",
+      "filed": "2020-10-30",
+      "financial_year": "2019-20",
+      "unit": "lakhs",
+      "revenue": 647.5,
+      "profit": 64.75
+    },
+    {
+      "id": "L-0221",
+      "form": "Accounts",
+      "filed": "2021-10-30",
+      "financial_year": "2020-21",
+      "unit": "lakhs",
+      "revenue": 650.0,
+      "profit": 65.0
+    },
+    {
+      "id": "L-0222",
+      "form": "Accounts",
+      "filed": "2022-10-30",
+      "financial_year": "2021-22",
+      "unit": "lakhs",
+      "revenue": 652.5,
+      "profit": 65.25
+    },
+    {
+      "id": "L-0223",
+      "form": "Accounts",
+      "filed": "2023-10-30",
+      "financial_year": "2022-23",
+      "unit": "lakhs",
+      "revenue": 655.0,
+      "profit": 65.5
+    },
+    {
+      "id": "L-0224",
+      "form": "Accounts",
+      "filed": "2024-10-30",
+      "financial_year": "2023-24",
+      "unit": "lakhs",
+      "revenue": 657.5,
+      "profit": 65.75
+    },
+    {
+      "id": "L-0225",
+      "form": "Accounts",
+      "filed": "2025-10-30",
+      "financial_year": "2024-25",
+      "unit": "lakhs",
+      "revenue": 660.0,
+      "profit": 66.0
+    },
+    {
+      "id": "L-0226",
+      "form": "Accounts",
+      "filed": "2026-10-30",
+      "financial_year": "2025-26",
+      "unit": "lakhs",
+      "revenue": 662.5,
+      "profit": 66.25
+    },
+    {
+      "id": "L-0227",
+      "form": "Accounts",
+      "filed": "2027-10-30",
+      "financial_year": "2026-27",
+      "unit": "lakhs",
+      "revenue": 665.0,
+      "profit": 66.5
+    },
+    {
+      "id": "L-0228",
+      "form": "Accounts",
+      "filed": "2028-10-30",
+      "financial_year": "2027-28",
+      "unit": "lakhs",
+      "revenue": 667.5,
+      "profit": 66.75
+    },
+    {
+      "id": "L-0229",
+      "form": "Accounts",
+      "filed": "2029-10-30",
+      "financial_year": "2028-29",
+      "unit": "lakhs",
+      "revenue": 670.0,
+      "profit": 67.0
+    },
+    {
+      "id": "L-0230",
+      "form": "Accounts",
+      "filed": "2030-10-30",
+      "financial_year": "2029-30",
+      "unit": "lakhs",
+      "revenue": 672.5,
+      "profit": 67.25
+    },
+    {
+      "id": "L-0231",
+      "form": "Accounts",
+      "filed": "2031-10-30",
+      "financial_year": "2030-31",
+      "unit": "lakhs",
+      "revenue": 675.0,
+      "profit": 67.5
+    },
+    {
+      "id": "L-0232",
+      "form": "Accounts",
+      "filed": "2032-10-30",
+      "financial_year": "2031-32",
+      "unit": "lakhs",
+      "revenue": 677.5,
+      "profit": 67.75
+    },
+    {
+      "id": "L-0233",
+      "form": "Accounts",
+      "filed": "2033-10-30",
+      "financial_year": "2032-33",
+      "unit": "lakhs",
+      "revenue": 680.0,
+      "profit": 68.0
+    },
+    {
+      "id": "L-0234",
+      "form": "Accounts",
+      "filed": "2034-10-30",
+      "financial_year": "2033-34",
+      "unit": "lakhs",
+      "revenue": 682.5,
+      "profit": 68.25
+    },
+    {
+      "id": "L-0235",
+      "form": "Accounts",
+      "filed": "2035-10-30",
+      "financial_year": "2034-35",
+      "unit": "lakhs",
+      "revenue": 685.0,
+      "profit": 68.5
+    },
+    {
+      "id": "L-0236",
+      "form": "Accounts",
+      "filed": "2036-10-30",
+      "financial_year": "2035-36",
+      "unit": "lakhs",
+      "revenue": 687.5,
+      "profit": 68.75
+    },
+    {
+      "id": "L-0237",
+      "form": "Accounts",
+      "filed": "2037-10-30",
+      "financial_year": "2036-37",
+      "unit": "lakhs",
+      "revenue": 690.0,
+      "profit": 69.0
+    },
+    {
+      "id": "L-0238",
+      "form": "Accounts",
+      "filed": "2038-10-30",
+      "financial_year": "2037-38",
+      "unit": "lakhs",
+      "revenue": 692.5,
+      "profit": 69.25
+    },
+    {
+      "id": "L-0239",
+      "form": "Accounts",
+      "filed": "2039-10-30",
+      "financial_year": "2038-39",
+      "unit": "lakhs",
+      "revenue": 695.0,
+      "profit": 69.5
+    },
+    {
+      "id": "L-0240",
+      "form": "Accounts",
+      "filed": "2040-10-30",
+      "financial_year": "2039-40",
+      "unit": "lakhs",
+      "revenue": 697.5,
+      "profit": 69.75
+    },
+    {
+      "id": "L-0241",
+      "form": "Accounts",
+      "filed": "2041-10-30",
+      "financial_year": "2040-41",
+      "unit": "lakhs",
+      "revenue": 700.0,
+      "profit": 70.0
+    },
+    {
+      "id": "L-0242",
+      "form": "Accounts",
+      "filed": "2042-10-30",
+      "financial_year": "2041-42",
+      "unit": "lakhs",
+      "revenue": 702.5,
+      "profit": 70.25
+    },
+    {
+      "id": "L-0243",
+      "form": "Accounts",
+      "filed": "2043-10-30",
+      "financial_year": "2042-43",
+      "unit": "lakhs",
+      "revenue": 705.0,
+      "profit": 70.5
+    },
+    {
+      "id": "L-0244",
+      "form": "Accounts",
+      "filed": "2044-10-30",
+      "financial_year": "2043-44",
+      "unit": "lakhs",
+      "revenue": 707.5,
+      "profit": 70.75
+    },
+    {
+      "id": "L-0245",
+      "form": "Accounts",
+      "filed": "2045-10-30",
+      "financial_year": "2044-45",
+      "unit": "lakhs",
+      "revenue": 710.0,
+      "profit": 71.0
+    },
+    {
+      "id": "L-0246",
+      "form": "Accounts",
+      "filed": "2046-10-30",
+      "financial_year": "2045-46",
+      "unit": "lakhs",
+      "revenue": 712.5,
+      "profit": 71.25
+    },
+    {
+      "id": "L-0247",
+      "form": "Accounts",
+      "filed": "2047-10-30",
+      "financial_year": "2046-47",
+      "unit": "lakhs",
+      "revenue": 715.0,
+      "profit": 71.5
+    },
+    {
+      "id": "L-0248",
+      "form": "Accounts",
+      "filed": "2048-10-30",
+      "financial_year": "2047-48",
+      "unit": "lakhs",
+      "revenue": 717.5,
+      "profit": 71.75
+    },
+    {
+      "id": "L-0249",
+      "form": "Accounts",
+      "filed": "2049-10-30",
+      "financial_year": "2048-49",
+      "unit": "lakhs",
+      "revenue": 720.0,
+      "profit": 72.0
+    },
+    {
+      "id": "L-0250",
+      "form": "Accounts",
+      "filed": "2050-10-30",
+      "financial_year": "2049-50",
+      "unit": "lakhs",
+      "revenue": 722.5,
+      "profit": 72.25
+    }
+  ],
+  "note": "Synthetic performance test data with 250 filing records."
+}

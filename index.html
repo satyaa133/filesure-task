@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Company — Filing overview</title>
+    <style>
+      :root {
+        --ink: #17211d;
+        --muted: #65736c;
+        --paper: #f5f7f4;
+        --card: #fff;
+        --line: #e1e8e2;
+        --green: #176b4a;
+        --green-soft: #e8f3ed;
+        --amber: #93610b;
+        --amber-soft: #fff4d9;
+        --red: #a23b35;
+        --red-soft: #fff0ed;
+        --blue: #3869a8;
+        --shadow: 0 8px 28px rgba(26, 48, 35, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        width: min(100% - 28px, 1040px);
+        margin: 0 auto;
+        padding: 28px 0 52px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 22px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        font-weight: 750;
+        color: var(--green);
+      }
+      h1 {
+        font-size: clamp(25px, 5vw, 39px);
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        margin: 5px 0 7px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.02em;
+        margin: 0 0 5px;
+      }
+      .sub,
+      .muted {
+        color: var(--muted);
+      }
+      .sub {
+        font-size: 13px;
+        margin: 0;
+      }
+      .madeup {
+        font-size: 11px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        padding: 6px 9px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        margin: 14px 0;
+      }
+      .summary {
+        padding: 20px;
+      }
+      .summary p {
+        margin: 7px 0 0;
+        color: #405047;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .stat {
+        background: #f7faf7;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .stat b {
+        display: block;
+        font-size: 21px;
+        letter-spacing: -0.03em;
+      }
+      .stat span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      .dot-revenue {
+        background: var(--green);
+      }
+      .dot-profit {
+        background: var(--blue);
+      }
+      .chart-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .chart {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .chart text {
+        font-family: inherit;
+        fill: var(--muted);
+        font-size: 11px;
+      }
+      .chart .grid {
+        stroke: #e9eee9;
+        stroke-width: 1;
+      }
+      .chart .rev {
+        stroke: var(--green);
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .chart .profit {
+        stroke: var(--blue);
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .chart .series.revenue,
+      .chart .series.profit {
+        fill: none;
+      }
+      .chart .series.revenue {
+        stroke: var(--green);
+        stroke-width: 3;
+      }
+      .chart .series.profit {
+        stroke: var(--blue);
+        stroke-width: 2.5;
+      }
+      .chart circle.revenue,
+      .chart circle.profit {
+        stroke: #fff;
+        stroke-width: 2;
+      }
+      .chart circle.revenue {
+        fill: var(--green);
+      }
+      .chart circle.profit {
+        fill: var(--blue);
+      }
+      .chart .point-r {
+        fill: var(--green);
+        stroke: white;
+        stroke-width: 2;
+      }
+      .chart .point-p {
+        fill: var(--blue);
+        stroke: white;
+        stroke-width: 2;
+      }
+      .chart .gap {
+        fill: #fff4d9;
+        stroke: #d6a642;
+        stroke-dasharray: 4 4;
+      }
+      .chart .axis {
+        stroke: #cfd9d1;
+      }
+      .chart-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .timeline {
+        display: grid;
+        gap: 10px;
+      }
+      .year {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px;
+      }
+      .year-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .year-name {
+        font-weight: 750;
+      }
+      .year-metrics {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .filing {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        padding: 7px 0;
+        border-top: 1px solid #f0f3f0;
+        font-size: 12px;
+      }
+      .filing:first-of-type {
+        border-top: 0;
+      }
+      .fid {
+        font-weight: 750;
+        color: #34463c;
+        min-width: 49px;
+      }
+      .tag {
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 99px;
+        padding: 3px 7px;
+        white-space: nowrap;
+        background: #eef2ef;
+        color: #526258;
+      }
+      .tag.gap {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .tag.revised {
+        background: #eaf0fb;
+        color: #355c94;
+      }
+      .tag.duplicate {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .problem {
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+      }
+      .problem:first-of-type {
+        border-top: 0;
+      }
+      .problem h3 {
+        font-size: 14px;
+        margin: 0 0 4px;
+      }
+      .problem p {
+        font-size: 12px;
+        color: #536158;
+        margin: 4px 0;
+      }
+      .ids {
+        font-size: 11px;
+        font-weight: 700;
+        color: #33483b;
+      }
+      .confidence {
+        font-size: 10px;
+        border-radius: 99px;
+        padding: 3px 7px;
+        background: #edf3ee;
+        color: #37634a;
+        white-space: nowrap;
+      }
+      .confidence.medium {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .confidence.high {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+      .problem-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .correction {
+        background: #f5f8f5;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+      .original {
+        color: var(--muted);
+      }
+      .corrected {
+        color: var(--green);
+        font-weight: 750;
+      }
+      .foot {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 15px;
+      }
+      .pill {
+        display: inline-block;
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 10px;
+        background: #eef3ef;
+        color: #4b6254;
+        font-weight: 700;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        min-width: 500px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 650;
+      }
+      td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .year.gap-year {
+        border-style: dashed;
+        background: #fffaf0;
+      }
+      .small {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .upload-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 14px 0 10px;
+      }
+      #jsonFile {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        overflow: hidden;
+      }
+      .upload-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--green);
+        color: #fff;
+        border-radius: 9px;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .upload-button:focus-within,
+      .upload-button:focus {
+        outline: 3px solid #a8cdb7;
+        outline-offset: 2px;
+      }
+      .upload-status {
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 10px 0;
+        font-size: 12px;
+        background: #eef3ef;
+        color: #405047;
+      }
+      .upload-status.error {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .upload-status.warning {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .stale-data-banner {
+        border: 1px solid #d6a642;
+        background: var(--amber-soft);
+        color: #6f4c08;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 10px 0;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .validation-panel {
+        margin: 12px 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        background: #fafcfa;
+      }
+      .validation-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .validation-grid b {
+        display: block;
+        font-size: 18px;
+      }
+      .validation-grid span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .validation-errors {
+        max-height: 260px;
+        overflow: auto;
+        padding-top: 8px;
+      }
+      .validation-error {
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+      }
+      .validation-error code {
+        overflow-wrap: anywhere;
+      }
+      .source-details {
+        margin-top: 8px;
+      }
+      .source-details summary {
+        cursor: pointer;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .source-record {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f5f8f5;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 11px;
+      }
+      .finding-status {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 750;
+        border-radius: 99px;
+        padding: 3px 7px;
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .finding-status.confirmed {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .finding-status.missing {
+        background: #eef2ef;
+        color: #526258;
+      }
+      .finding-status.unknown {
+        background: #eef2ef;
+        color: #526258;
+      }
+      @media (max-width: 359px) {
+        main {
+          width: min(100% - 16px, 1040px);
+        }
+      }
+      @media (min-width: 700px) {
+        main {
+          padding-top: 42px;
+        }
+        .stats {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .two-col {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+          align-items: start;
+        }
+        .card {
+          padding: 20px;
+        }
+        .timeline {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .summary {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">Company filing overview</div>
+          <h1 id="company">Loading…</h1>
+          <p class="sub">A plain-English view of the supplied filing records</p>
+        </div>
+        <div class="madeup" id="dataLabel">Sample data</div>
+      </header>
+
+      <section class="card upload-card">
+        <div class="eyebrow">Use another dataset</div>
+        <h2>Upload filing JSON</h2>
+        <p class="sub">
+          Choose a .json file. The dashboard validates it before replacing the
+          current view.
+        </p>
+        <div class="upload-row">
+          <label class="upload-button" for="jsonFile">Choose JSON file</label>
+          <input id="jsonFile" type="file" accept=".json,application/json">
+          <span id="fileName" class="small">No file selected</span>
+        </div>
+        <div
+          id="uploadStatus"
+          class="upload-status"
+          role="status"
+          aria-live="polite"
+        >
+          Loading sample data…
+        </div>
+        <div id="staleDataBanner" class="stale-data-banner" hidden></div>
+        <div id="validationPanel" class="validation-panel" hidden></div>
+        <div class="small">
+          Expected structure: a company name and a filings array. Every filing
+          needs an ID, form, filing date and financial-year field. Accounts also
+          need a supported unit, revenue and profit.
+        </div>
+      </section>
+      <section class="card summary">
+        <div class="eyebrow">At a glance</div>
+        <h2>What the filings say</h2>
+        <p id="summaryText"></p>
+        <div class="stats" id="stats"></div>
+      </section>
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Financial performance</div>
+            <h2>Revenue and profit</h2>
+            <p class="sub">
+              Reported accounts, shown in ₹ lakh. Missing years are gaps.
+            </p>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-revenue"></i>Revenue</span
+            ><span><i class="dot dot-profit"></i>Profit</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart"></div>
+        <p class="chart-note" id="chartNote"></p>
+        <div id="chartTable" class="table-scroll"></div>
+      </section>
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Filing history</div>
+            <h2>Year-by-year timeline</h2>
+            <p class="sub">
+              Includes non-financial events where the filing has no financial
+              year.
+            </p>
+          </div>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <div class="foot" id="undated"></div>
+      </section>
+      <section class="card">
+        <div class="eyebrow">Audit notes</div>
+        <h2>Data problems and how we handled them</h2>
+        <p class="sub">
+          No source value is overwritten. Any display transformation is shown
+          with its original.
+        </p>
+        <div id="problems"></div>
+      </section>
+      <footer class="foot">
+        Source: filings.json when using the sample, or the uploaded JSON file.
+        This page is an inspection aid, not a verification of official records.
+        Display conversions and assumptions are shown alongside original values.
+      </footer>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const esc = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[character],
+        );
+      const SUPPORTED_UNITS = new Set(["rupees", "lakhs", "crores"]);
+      const LARGE_FILE_WARNING = 200;
+      let activeData;
+      let activeDatasetName = "";
+
+      function parseDate(value) {
+        if (typeof value !== "string") return null;
+        let match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (match) {
+          const date = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+          return date.getUTCFullYear() === +match[1] &&
+            date.getUTCMonth() === +match[2] - 1 &&
+            date.getUTCDate() === +match[3]
+            ? date
+            : null;
+        }
+        match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (match) {
+          const date = new Date(Date.UTC(+match[3], +match[2] - 1, +match[1]));
+          return date.getUTCFullYear() === +match[3] &&
+            date.getUTCMonth() === +match[2] - 1 &&
+            date.getUTCDate() === +match[1]
+            ? date
+            : null;
+        }
+        return null;
+      }
+
+      function dateLabel(value) {
+        const date = parseDate(value);
+        return date
+          ? date.toLocaleDateString("en-IN", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              timeZone: "UTC",
+            })
+          : String(value ?? "Unknown date");
+      }
+
+      function normalizeUnit(value) {
+        return typeof value === "string" ? value.trim().toLowerCase() : "";
+      }
+
+      function parseFinancialYear(value) {
+        if (typeof value !== "string") return null;
+        const match = value.match(/^(\d{4})-(\d{2})$/);
+        if (!match) return null;
+        const start = Number(match[1]);
+        const end = Number(match[2]);
+        const expectedEnd = (start + 1) % 100;
+        return end === expectedEnd ? value : null;
+      }
+
+      function toLakhs(value, unit) {
+        const normalized = normalizeUnit(unit);
+        if (!Number.isFinite(value)) return null;
+        if (normalized === "rupees") return value / 100000;
+        if (normalized === "lakhs") return value;
+        if (normalized === "crores") return value * 100;
+        return null;
+      }
+
+      function moneyInLakhs(value) {
+        if (!Number.isFinite(value)) return "Unavailable";
+        const absolute = Math.abs(value);
+        const formatted =
+          absolute >= 100
+            ? `₹${(absolute / 100).toLocaleString("en-IN", {
+                maximumFractionDigits: 2,
+              })} crore`
+            : `₹${absolute.toLocaleString("en-IN", {
+                maximumFractionDigits: 2,
+              })} lakh`;
+        return `${value < 0 ? "−" : ""}${formatted}`;
+      }
+
+      function moneyInLakhUnits(value) {
+        if (!Number.isFinite(value)) return "Unavailable";
+        if (Math.abs(value) >= 100) {
+          return moneyInLakhs(value);
+        }
+        return `${value < 0 ? "−" : ""}₹${Math.abs(value).toLocaleString("en-IN", {
+          maximumFractionDigits: 2,
+        })} lakh`;
+      }
+
+      function moneyForRaw(value, unit) {
+        const normalized = normalizeUnit(unit);
+        const lakhs = effectiveLakhs(value, normalized);
+        return lakhs === null
+          ? `${String(value)} ${String(unit)}`
+          : `${value} ${unit}`;
+      }
+
+      function filingDetails(filing) {
+        const details = [];
+        if (filing.directors) details.push(`Directors: ${filing.directors.join(", ")}`);
+        if (filing.capital_inr !== undefined)
+          details.push(`Capital: ${moneyInLakhs(filing.capital_inr / 100000)}`);
+        if (filing.shares !== undefined)
+          details.push(`Shares: ${Number(filing.shares).toLocaleString("en-IN")}`);
+        if (filing.raised_inr !== undefined)
+          details.push(`Amount raised: ${moneyInLakhs(filing.raised_inr / 100000)}`);
+        if (filing.lender) details.push(`Lender: ${filing.lender}`);
+        if (filing.amount_inr !== undefined)
+          details.push(`Loan amount: ${moneyInLakhs(filing.amount_inr / 100000)}`);
+        if (filing.shareholders !== undefined)
+          details.push(`Shareholders: ${Number(filing.shareholders).toLocaleString("en-IN")}`);
+        if (String(filing.form).toLowerCase() === "director left")
+          details.push(`Director left: ${filing.name || "Name not supplied"}`);
+        if (String(filing.form).toLowerCase() === "director joined")
+          details.push(`Director joined: ${filing.name || "Name not supplied"}`);
+        return details.join(" · ");
+      }
+
+      function validationError(index, filingId, field, invalidValue, expected, suggestion) {
+        return {
+          recordIndex: index,
+          filingId: filingId ?? "Unavailable",
+          field,
+          invalidValue,
+          expected,
+          suggestion,
+        };
+      }
+
+      function validateData(data) {
+        const errors = [];
+        const warnings = [];
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          errors.push(
+            validationError(
+              "Root",
+              "Unavailable",
+              "root",
+              data,
+              "JSON object",
+              "Use an object containing company and filings.",
+            ),
+          );
+          return { errors, warnings, validRecords: 0, invalidRecords: 0 };
+        }
+        if (typeof data.company !== "string" || !data.company.trim()) {
+          errors.push(
+            validationError(
+              "Root",
+              "Unavailable",
+              "company",
+              data.company,
+              "Non-empty string",
+              "Provide the company name.",
+            ),
+          );
+        }
+        if (!Array.isArray(data.filings)) {
+          errors.push(
+            validationError(
+              "Root",
+              "Unavailable",
+              "filings",
+              data.filings,
+              "Array",
+              "Provide a filings array.",
+            ),
+          );
+          return { errors, warnings, validRecords: 0, invalidRecords: 0 };
+        }
+        if (!data.filings.length) {
+          warnings.push("The filings array is empty.");
+        }
+        if (data.filings.length > LARGE_FILE_WARNING) {
+          warnings.push(
+            `Large dataset: ${data.filings.length.toLocaleString("en-IN")} filings. Processing is staged to avoid blocking the interface.`,
+          );
+        }
+        data.filings.forEach((filing, index) => {
+          const label = index + 1;
+          if (!filing || typeof filing !== "object" || Array.isArray(filing)) {
+            errors.push(
+              validationError(
+                label,
+                "Unavailable",
+                "record",
+                filing,
+                "Object",
+                "Provide a filing object.",
+              ),
+            );
+            return;
+          }
+          const id = filing.id;
+          if (id === undefined || id === null || String(id).trim() === "") {
+            errors.push(
+              validationError(
+                label,
+                "Unavailable",
+                "id",
+                id,
+                "Non-empty string or number",
+                "Add a unique filing ID.",
+              ),
+            );
+          }
+          if (typeof filing.form !== "string" || !filing.form.trim()) {
+            errors.push(
+              validationError(
+                label,
+                id,
+                "form",
+                filing.form,
+                "Non-empty string",
+                "Provide a filing form.",
+              ),
+            );
+          }
+          if (typeof filing.filed !== "string" || !parseDate(filing.filed)) {
+            errors.push(
+              validationError(
+                label,
+                id,
+                "filed",
+                filing.filed,
+                "YYYY-MM-DD or DD/MM/YYYY",
+                "Use a real date in one of the supported formats.",
+              ),
+            );
+          }
+          if (!Object.prototype.hasOwnProperty.call(filing, "financial_year")) {
+            errors.push(
+              validationError(
+                label,
+                id,
+                "financial_year",
+                filing.financial_year,
+                "YYYY-YY or null",
+                "Add a financial year or null.",
+              ),
+            );
+          } else if (
+            filing.financial_year !== null &&
+            !parseFinancialYear(filing.financial_year)
+          ) {
+            errors.push(
+              validationError(
+                label,
+                id,
+                "financial_year",
+                filing.financial_year,
+                "YYYY-YY with consecutive years",
+                "Use a valid YYYY-YY label or null.",
+              ),
+            );
+          }
+          if (
+            String(filing.form || "").trim().toLowerCase() === "accounts"
+          ) {
+            const unit = normalizeUnit(filing.unit);
+            if (!unit) {
+              errors.push(
+                validationError(
+                  label,
+                  id,
+                  "unit",
+                  filing.unit,
+                  "rupees, lakhs or crores",
+                  "Add a supported unit.",
+                ),
+              );
+            } else if (!SUPPORTED_UNITS.has(unit)) {
+              errors.push(
+                validationError(
+                  label,
+                  id,
+                  "unit",
+                  filing.unit,
+                  "rupees, lakhs or crores",
+                  "Use rupees, lakhs or crores.",
+                ),
+              );
+            }
+            for (const field of ["revenue", "profit"]) {
+              if (
+                typeof filing[field] !== "number" ||
+                !Number.isFinite(filing[field])
+              ) {
+                errors.push(
+                  validationError(
+                    label,
+                    id,
+                    field,
+                    filing[field],
+                    "Finite number",
+                    `Provide a finite numeric ${field}.`,
+                  ),
+                );
+              }
+            }
+          }
+        });
+        const invalidIndexes = new Set(
+          errors
+            .filter((error) => Number.isInteger(error.recordIndex))
+            .map((error) => error.recordIndex - 1),
+        );
+        return {
+          errors,
+          warnings,
+          validRecords: data.filings.length - invalidIndexes.size,
+          invalidRecords: invalidIndexes.size,
+        };
+      }
+
+      function formatInvalidValue(value) {
+        if (value === undefined) return "undefined";
+        if (value === null) return "null";
+        if (typeof value === "object") return JSON.stringify(value);
+        return String(value);
+      }
+
+      function renderValidation(result) {
+        const panel = $("validationPanel");
+        panel.hidden = false;
+        panel.innerHTML = `
+          <strong>Validation report</strong>
+          <div class="validation-grid">
+            <div><b>${result.errors.length + result.warnings.length}</b><span>Checks with findings</span></div>
+            <div><b>${result.validRecords}</b><span>Valid records</span></div>
+            <div><b>${result.invalidRecords}</b><span>Invalid records</span></div>
+            <div><b>${result.warnings.length}</b><span>Warnings</span></div>
+          </div>
+          ${
+            result.errors.length
+              ? `<div class="validation-errors">${result.errors
+                  .map(
+                    (error) => `
+                      <div class="validation-error">
+                        Record ${esc(error.recordIndex)} · Filing ID ${esc(error.filingId)} ·
+                        <strong>${esc(error.field)}</strong><br>
+                        Invalid: <code>${esc(formatInvalidValue(error.invalidValue))}</code><br>
+                        Expected: ${esc(error.expected)}. ${esc(error.suggestion)}
+                      </div>`,
+                  )
+                  .join("")}</div>`
+              : `<div class="small">No validation errors.</div>`
+          }`;
+      }
+
+      function makeFinding(title, status, ids, why, treatment, verification, filingIds) {
+        const affected = filingIds || [];
+        return {
+          title,
+          status,
+          ids,
+          why,
+          treatment,
+          verification,
+          affected,
+        };
+      }
+
+      function findingStatusClass(status) {
+        if (status === "Confirmed data inconsistency") return "confirmed";
+        if (status === "Missing information") return "missing";
+        if (status === "Unable to determine") return "unknown";
+        return "";
+      }
+
+      function renderFinding(finding) {
+        const source =
+          finding.affected.length > 0
+            ? activeData.filings.filter((filing) =>
+                finding.affected.includes(String(filing.id)),
+              )
+            : [];
+        return `
+          <article class="problem">
+            <div class="problem-head">
+              <h3>${esc(finding.title)}</h3>
+              <span class="finding-status ${findingStatusClass(finding.status)}">${esc(finding.status)}</span>
+            </div>
+            <div class="ids">Filing IDs / years: ${esc(finding.ids)}</div>
+            <p><strong>Why it matters:</strong> ${esc(finding.why)}</p>
+            <p><strong>Dashboard treatment:</strong> ${esc(finding.treatment)}</p>
+            <p><strong>Verification:</strong> ${esc(finding.verification)}</p>
+            ${
+              source.length
+                ? `<details class="source-details"><summary>Source record view</summary>${source
+                    .map(
+                      (filing) => `
+                        <div class="source-record">
+Filing ID: ${esc(filing.id)}
+Original filing date: ${esc(filing.filed)}
+Financial year: ${esc(filing.financial_year)}
+Original source values: ${esc(JSON.stringify(filing))}
+                        </div>`,
+                    )
+                    .join("")}</details>`
+                : ""
+            }
+          </article>`;
+      }
+
+      function getAccounts(filings) {
+        return filings.filter(
+          (filing) => String(filing.form || "").trim().toLowerCase() === "accounts",
+        );
+      }
+
+      function deduplicateFilings(filings) {
+        const seen = new Map();
+        return filings.filter((filing) => {
+          const key = filingDuplicateKey(filing);
+          if (seen.has(key)) return false;
+          seen.set(key, true);
+          return true;
+        });
+      }
+
+      function filingFinancialYear(filing) {
+        if (filing.financial_year !== null && filing.financial_year !== undefined) {
+          return parseFinancialYear(filing.financial_year);
+        }
+        const date = parseDate(filing.filed);
+        if (!date) return null;
+        const year = date.getUTCFullYear();
+        const month = date.getUTCMonth();
+        const start = month >= 3 ? year : year - 1;
+        return `${start}-${String((start + 1) % 100).padStart(2, "0")}`;
+      }
+
+      function scaleAssumptionForAccount(account, accounts) {
+        const unit = normalizeUnit(account.unit);
+        if (unit !== "lakhs" || !Number.isFinite(account.revenue)) return null;
+        const year = parseFinancialYear(account.financial_year);
+        if (!year) return null;
+        const start = Number(year.slice(0, 4));
+        const neighbors = accounts
+          .filter((candidate) => {
+            const candidateYear = parseFinancialYear(candidate.financial_year);
+            return (
+              candidateYear &&
+              Math.abs(Number(candidateYear.slice(0, 4)) - start) === 1 &&
+              candidate.id !== account.id &&
+              toLakhs(candidate.revenue, candidate.unit) !== null
+            );
+          })
+          .map((candidate) => toLakhs(candidate.revenue, candidate.unit));
+        const current = toLakhs(account.revenue, account.unit);
+        if (
+          neighbors.length &&
+          Math.abs(current) < 10 &&
+          neighbors.every((value) => Math.abs(value) >= 100)
+        ) {
+          return "crores";
+        }
+        return null;
+      }
+
+      function effectiveUnit(account, accounts) {
+        return scaleAssumptionForAccount(account, accounts) || normalizeUnit(account.unit);
+      }
+
+      function effectiveLakhs(value, unit) {
+        return toLakhs(value, unit);
+      }
+
+      function canonicalRecordValue(value) {
+        if (Array.isArray(value))
+          return value.map((item) => canonicalRecordValue(item));
+        if (value && typeof value === "object")
+          return Object.fromEntries(
+            Object.keys(value)
+              .sort()
+              .map((key) => [key, canonicalRecordValue(value[key])]),
+          );
+        return value;
+      }
+
+      function filingDuplicateKey(filing) {
+        const sourceValues = Object.fromEntries(
+          Object.entries(filing).filter(([field]) => field !== "filed"),
+        );
+        return JSON.stringify(canonicalRecordValue(sourceValues));
+      }
+
+      function getDisplayAccounts(accounts) {
+        const byYear = new Map();
+        deduplicateFilings(accounts).forEach((account) => {
+          const year = filingFinancialYear(account);
+          if (!byYear.has(year)) byYear.set(year, []);
+          byYear.get(year).push(account);
+        });
+        return [...byYear.entries()].map(([year, records]) => {
+          const sorted = records.slice().sort(
+            (a, b) =>
+              (parseDate(a.filed)?.getTime() || 0) -
+              (parseDate(b.filed)?.getTime() || 0),
+          );
+          const revised = sorted.filter((record) =>
+            String(record.note || "").toLowerCase().includes("revised"),
+          );
+          return {
+            year,
+            record: revised.length ? revised[revised.length - 1] : sorted[sorted.length - 1],
+            all: records,
+          };
+        });
+      }
+
+      function getCoverageYears(filings) {
+        const present = [
+          ...new Set(
+            filings
+              .map((filing) => filingFinancialYear(filing))
+              .filter(Boolean),
+          ),
+        ].sort((a, b) => Number(a.slice(0, 4)) - Number(b.slice(0, 4)));
+        if (present.length <= 1) return present;
+        const years = [];
+        const gapThreshold = 1;
+        present.forEach((year, index) => {
+          years.push(year);
+          if (index === present.length - 1) return;
+          const start = Number(year.slice(0, 4));
+          const next = Number(present[index + 1].slice(0, 4));
+          const missingCount = next - start - 1;
+          if (missingCount >= gapThreshold) {
+            years.push(`gap:${missingCount}`);
+          }
+        });
+        return years;
+      }
+
+      function chartPanel(title, values, years, colorClass) {
+        const width = Math.max(720, years.length * 78);
+        const height = 205;
+        const left = 58;
+        const right = 18;
+        const top = 18;
+        const bottom = 54;
+        const plotWidth = width - left - right;
+        const plotHeight = height - top - bottom;
+        const numeric = values.filter(Number.isFinite);
+        const low = title === "Profit" ? Math.min(0, ...numeric) : 0;
+        const high = numeric.length ? Math.max(0, ...numeric) : 1;
+        const span = Math.max(1, high - low);
+        const minimum = title === "Revenue" ? 0 : low - span * 0.08;
+        const maximum = high + span * 0.08;
+        const x = (index) =>
+          years.length === 1
+            ? left + plotWidth / 2
+            : left + (index * plotWidth) / (years.length - 1);
+        const y = (value) =>
+          top + plotHeight - ((value - minimum) / (maximum - minimum)) * plotHeight;
+        let path = "";
+        let previous = null;
+        let points = "";
+        let labels = "";
+        values.forEach((value, index) => {
+          const pointX = x(index);
+          const anchor = index === 0 ? "start" : index === years.length - 1 ? "end" : "middle";
+          const label = String(years[index]).startsWith("gap:")
+            ? `${String(years[index]).split(":")[1]} empty years`
+            : years[index];
+          labels += `<text x="${pointX}" y="${height - 8}" text-anchor="${anchor}">${esc(label)}</text>`;
+          if (!Number.isFinite(value)) {
+            previous = null;
+            return;
+          }
+          const pointY = y(value);
+          if (previous) path += `L${pointX},${pointY}`;
+          else path += `M${pointX},${pointY}`;
+          previous = [pointX, pointY];
+          points += `<circle class="${colorClass}" cx="${pointX}" cy="${pointY}" r="4"><title>${esc(years[index])}: ${esc(moneyInLakhs(value))}</title></circle>`;
+        });
+        let grid = "";
+        for (let index = 0; index <= 4; index += 1) {
+          const value = minimum + ((maximum - minimum) * index) / 4;
+          const pointY = y(value);
+          grid += `<line class="grid" x1="${left}" y1="${pointY}" x2="${width - right}" y2="${pointY}"/><text x="${left - 8}" y="${pointY + 4}" text-anchor="end">${esc(Math.round(value))}</text>`;
+        }
+        const zeroY = y(0);
+        const zeroLine =
+          title === "Profit"
+            ? `<line class="axis" x1="${left}" y1="${zeroY}" x2="${width - right}" y2="${zeroY}"/>`
+            : "";
+        return `
+          <div class="chart-panel">
+            <strong>${esc(title)} · ₹ lakh</strong>
+            <svg class="chart" style="min-width:${width}px" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)} in lakh rupees">
+              ${grid}${zeroLine}<path class="series ${colorClass}" d="${path}"/>${points}${labels}
+            </svg>
+          </div>`;
+      }
+
+      function renderChart(displayAccounts, years) {
+        const accountMap = new Map(
+          displayAccounts.map((entry) => [entry.year, entry.record]),
+        );
+        const revenue = years.map((year) => {
+          if (String(year).startsWith("gap:")) return null;
+          const account = accountMap.get(year);
+          return account
+            ? effectiveLakhs(account.revenue, effectiveUnit(account, getAccounts(activeData.filings)))
+            : null;
+        });
+        const profit = years.map((year) => {
+          if (String(year).startsWith("gap:")) return null;
+          const account = accountMap.get(year);
+          return account
+            ? effectiveLakhs(account.profit, effectiveUnit(account, getAccounts(activeData.filings)))
+            : null;
+        });
+        $("chart").innerHTML =
+          years.length && displayAccounts.length
+            ? chartPanel("Revenue", revenue, years, "revenue") +
+              chartPanel("Profit", profit, years, "profit")
+            : '<p class="small">No year-labelled accounts are available to chart. No values have been substituted.</p>';
+        const hasRevised = getAccounts(activeData.filings).some((account) =>
+          String(account.note || "").toLowerCase().includes("revised"),
+        );
+        $("chartNote").textContent = hasRevised
+          ? "Chart values are converted to ₹ lakh. Every source record remains visible. Selecting the Revised filing is our assumption, not a claim that it is authoritative."
+          : "Chart values are converted to ₹ lakh. Every source record remains visible.";
+        $("chartTable").innerHTML =
+          years.length && displayAccounts.length
+            ? `<table aria-label="Accounts values by financial year">
+                <thead><tr><th>Financial year</th><th>Revenue</th><th>Profit</th><th>Record selected</th></tr></thead>
+                <tbody>${years
+                  .map((year) => {
+                    const account = accountMap.get(year);
+                    if (!account) {
+                      return `<tr><td>${esc(year)}</td><td>Gap</td><td>Gap</td><td>No supplied accounts</td></tr>`;
+                    }
+                    const assumption = scaleAssumptionForAccount(
+                      account,
+                      getAccounts(activeData.filings),
+                    );
+                    const unit = assumption || normalizeUnit(account.unit);
+                    const revenue = toLakhs(account.revenue, unit);
+                    const profit = toLakhs(account.profit, unit);
+                    return `<tr><td>${esc(year)}</td><td class="num">${esc(revenue === null ? "Unavailable" : assumption ? moneyInLakhUnits(revenue) : moneyInLakhs(revenue))}</td><td class="num">${esc(profit === null ? "Unavailable" : assumption ? moneyInLakhUnits(profit) : moneyInLakhs(profit))}</td><td>${esc(account.id)} · ${esc(dateLabel(account.filed))}${assumption ? " · Our assumption: unit is crores" : ""}${String(account.note || "").toLowerCase().includes("revised") ? " · Revised; selected over earlier filing" : ""}</td></tr>`;
+                  })
+                  .join("")}</tbody>
+              </table>`
+            : "";
+      }
+
+      function renderTimeline(data, years) {
+        const validYears = new Set(years);
+        const displayFilings = deduplicateFilings(data.filings);
+        const validRows = displayFilings.filter(
+          (filing) =>
+            validYears.has(filingFinancialYear(filing)),
+        );
+        const unassigned = displayFilings.filter(
+          (filing) => filingFinancialYear(filing) === null,
+        );
+        const invalidYear = displayFilings.filter(
+          (filing) =>
+            filing.financial_year !== null &&
+            filingFinancialYear(filing) !== null &&
+            !parseFinancialYear(filing.financial_year),
+        );
+        const sections = years.map((year) => {
+          if (String(year).startsWith("gap:")) {
+            const count = Number(String(year).split(":")[1]);
+            return `<div class="year gap-year"><div class="year-top"><span class="year-name">Gap</span><span class="tag gap">${count} empty years</span></div><div class="small">No records supplied for this stretch.</div></div>`;
+          }
+          const rows = validRows
+            .filter((filing) => filingFinancialYear(filing) === year)
+            .sort(
+              (a, b) =>
+                (parseDate(a.filed)?.getTime() || 0) -
+                (parseDate(b.filed)?.getTime() || 0),
+            );
+          if (!rows.length) {
+            return `<div class="year gap-year"><div class="year-top"><span class="year-name">FY ${esc(year)}</span><span class="tag gap">Missing accounts coverage</span></div><div class="small">No filing in the supplied dataset. This is a gap, not zero activity.</div></div>`;
+          }
+          return `
+            <div class="year">
+              <div class="year-top"><span class="year-name">FY ${esc(year)}</span><span class="tag">${rows.length} filing${rows.length === 1 ? "" : "s"}</span></div>
+              ${rows
+                .map((filing) => {
+                  const normalized = normalizeUnit(filing.unit);
+                  const assumption = scaleAssumptionForAccount(
+                    filing,
+                    getAccounts(data.filings),
+                  );
+                  const displayUnit = assumption || normalized;
+                  const revenue =
+                    filing.revenue !== undefined
+                      ? effectiveLakhs(filing.revenue, displayUnit)
+                      : null;
+                  const profit =
+                    filing.profit !== undefined
+                      ? effectiveLakhs(filing.profit, displayUnit)
+                      : null;
+                  const values =
+                    revenue !== null && profit !== null
+                      ? `<div class="small">Reported: revenue ${esc(moneyForRaw(filing.revenue, filing.unit))}; profit ${esc(moneyForRaw(filing.profit, filing.unit))} · Normalized: ${esc(assumption ? moneyInLakhUnits(revenue) : moneyInLakhs(revenue))} revenue; ${esc(assumption ? moneyInLakhUnits(profit) : moneyInLakhs(profit))} profit.${assumption ? " Our assumption: unit is crores." : ""}</div>`
+                      : "";
+                  const details = filingDetails(filing);
+                  return `
+                    <div class="filing">
+                      <span class="fid">${esc(filing.id)}</span>
+                      <div>
+                        <strong>${esc(filing.form)}</strong> · ${esc(filing.filed)}
+                        ${normalized && !SUPPORTED_UNITS.has(normalized) ? '<span class="tag duplicate">unknown unit</span>' : ""}
+                        ${String(filing.note || "").toLowerCase().includes("revised") ? '<span class="tag revised">revised</span>' : ""}
+                        ${values}${details ? `<div class="small">${esc(details)}</div>` : ""}
+                      </div>
+                    </div>`;
+                })
+                .join("")}
+            </div>`;
+        });
+        const unassignedSection =
+          unassigned.length
+            ? `<section class="year"><div class="year-top"><span class="year-name">Unassigned financial year</span><span class="tag">${unassigned.length}</span></div>${unassigned.map((filing) => `<div class="small">${esc(filing.id)} · ${esc(filing.form)} · ${esc(filing.filed)}</div>`).join("")}</section>`
+            : "";
+        const invalidSection =
+          invalidYear.length
+            ? `<section class="year"><div class="year-top"><span class="year-name">Invalid financial year</span><span class="tag duplicate">${invalidYear.length}</span></div>${invalidYear.map((filing) => `<div class="small">${esc(filing.id)} · ${esc(filing.financial_year)}</div>`).join("")}</section>`
+            : "";
+        $("timeline").innerHTML =
+          sections.join("") + unassignedSection + invalidSection ||
+          '<p class="small">No records could be grouped.</p>';
+      }
+
+      function buildFindings(data, years, duplicateIds) {
+        const findings = [];
+        const accounts = getAccounts(data.filings);
+        const deduplicatedAccounts = deduplicateFilings(accounts);
+        const duplicateExact = [...new Set(duplicateIds)].filter((id) =>
+          data.filings
+            .filter((filing) => String(filing.id) === id)
+            .every((filing, _, rows) => {
+              const first = rows[0];
+              return filingDuplicateKey(filing) === filingDuplicateKey(first);
+            }),
+        );
+        if (duplicateExact.length) {
+          findings.push(
+            makeFinding(
+              "Duplicate filing IDs",
+              "Confirmed data inconsistency",
+              duplicateExact.join(", "),
+              "The same filing is entered twice with DD/MM/YYYY and YYYY-MM-DD date formats.",
+              "The filing is shown and counted once; both raw source entries remain available in the source view.",
+              "Confirm whether the source contains a single filing record.",
+              duplicateExact,
+            ),
+          );
+        }
+        const duplicateIdGroups = [...new Set(duplicateIds)];
+        const duplicateNonExact = duplicateIdGroups.filter(
+          (id) => !duplicateExact.includes(id),
+        );
+        if (duplicateNonExact.length) {
+          findings.push(
+            makeFinding(
+              "Duplicate filing IDs",
+              "Confirmed data inconsistency",
+              duplicateNonExact.join(", "),
+              "Multiple records share an identifier but have different source values.",
+              "Every record is retained separately and remains accessible.",
+              "Confirm whether the identifier was reused.",
+              duplicateNonExact,
+            ),
+          );
+        }
+        const byYear = new Map();
+        deduplicatedAccounts.forEach((account) => {
+          if (!byYear.has(account.financial_year)) byYear.set(account.financial_year, []);
+          byYear.get(account.financial_year).push(account);
+        });
+        for (const [year, records] of byYear) {
+          if (records.length > 1) {
+            const comparisons = records
+              .map(
+                (record) =>
+                  `${record.id} (${dateLabel(record.filed)}): revenue ${moneyForRaw(record.revenue, record.unit)}, profit ${moneyForRaw(record.profit, record.unit)}`,
+              )
+              .join("; ");
+            const revised = records.filter((record) =>
+              String(record.note || "").toLowerCase().includes("revised"),
+            );
+            findings.push(
+              makeFinding(
+                `Multiple accounts filings for FY ${year}`,
+                "Potential anomaly",
+                year,
+                "Multiple accounts versions exist, but no explicit source relationship proves which one supersedes the others.",
+                `All versions are shown. Comparison: ${comparisons}. ${revised.length ? "Our assumption: the Revised filing is selected over earlier filing(s) for display." : "The latest dated record is selected only for display."}`,
+                "Manual CA/source-document verification is required before determining the authoritative version.",
+                records.map((record) => String(record.id)),
+              ),
+            );
+          }
+        }
+        const scaleAssumptions = deduplicatedAccounts.filter((account) =>
+          scaleAssumptionForAccount(account, deduplicatedAccounts),
+        );
+        const revisedAccounts = deduplicatedAccounts.filter((account) =>
+          String(account.note || "").toLowerCase().includes("revised"),
+        );
+        if (scaleAssumptions.length) {
+          findings.push(
+            makeFinding(
+              "Out-of-scale accounts unit",
+              "Potential anomaly",
+              scaleAssumptions.map((account) => account.id).join(", "),
+              "The reported lakhs value is far below adjacent accounts periods.",
+              "The dashboard assumes crores for comparison and shows the reported lakh value beside the calculated lakh conversion.",
+              "Verify the original accounts unit.",
+              scaleAssumptions.map((account) => String(account.id)),
+            ),
+          );
+        }
+        const unitFormats = [
+          ...new Set(
+            deduplicatedAccounts
+              .map((account) => normalizeUnit(account.unit))
+              .filter(Boolean),
+          ),
+        ];
+        if (unitFormats.length > 1) {
+          findings.push(
+            makeFinding(
+              "Mixed financial units",
+              "Potential anomaly",
+              deduplicatedAccounts.map((account) => account.id).join(", "),
+              "Accounts values are reported using more than one unit.",
+              "Comparable values are normalized to ₹ lakh; original units remain visible.",
+              "Confirm each filing's unit against the source documents.",
+              deduplicatedAccounts.map((account) => String(account.id)),
+            ),
+          );
+        }
+        const dateFormats = [
+          ...new Set(
+            data.filings
+              .map((filing) => {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(filing.filed || "")) return "YYYY-MM-DD";
+                if (/^\d{2}\/\d{2}\/\d{4}$/.test(filing.filed || "")) return "DD/MM/YYYY";
+                return "Other";
+              })
+              .filter(Boolean),
+          ),
+        ];
+        const usualDateFormat =
+          dateFormats.sort((a, b) => {
+            const count = (format) =>
+              data.filings.filter((filing) => {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(filing.filed || "")) return format === "YYYY-MM-DD";
+                if (/^\d{2}\/\d{2}/.test(filing.filed || "")) return format === "DD/MM/YYYY";
+                return format === "Other";
+              }).length;
+            return count(b) - count(a);
+          })[0];
+        const nonUsualDateEntries = data.filings.filter((filing) => {
+          const format = /^\d{4}-\d{2}-\d{2}$/.test(filing.filed || "")
+            ? "YYYY-MM-DD"
+            : /^\d{2}\/\d{2}\/\d{4}$/.test(filing.filed || "")
+              ? "DD/MM/YYYY"
+              : "Other";
+          return format !== usualDateFormat;
+        });
+        if (dateFormats.length > 1) {
+          findings.push(
+            makeFinding(
+              "Mixed filing date formats",
+              "Confirmed data inconsistency",
+              nonUsualDateEntries.map((filing) => filing.id).join(", "),
+              "The dataset mixes supported filing date formats.",
+              "Dates are parsed consistently while original strings remain visible.",
+              "Confirm the source date format and correct any ambiguous dates.",
+              nonUsualDateEntries.map((filing) => String(filing.id)),
+            ),
+          );
+        }
+        const annualReturnsMissing = years.filter(
+          (year) =>
+            !String(year).startsWith("gap:") &&
+            !data.filings.some(
+              (filing) =>
+                filingFinancialYear(filing) === year &&
+                String(filing.form || "").toLowerCase() === "annual return",
+            ),
+        );
+        if (annualReturnsMissing.length) {
+          findings.push(
+            makeFinding(
+              "Missing annual returns",
+              "Missing information",
+              annualReturnsMissing.join(", "),
+              "No annual return is present for these supplied financial years.",
+              "Missing years are shown as information gaps without assuming non-compliance.",
+              "Check the source records for omitted annual returns.",
+            ),
+          );
+        }
+        const latestYear = years[years.length - 1];
+        if (latestYear) {
+          const latestStart = Number(latestYear.slice(0, 4));
+          const nextYear = `${latestStart + 1}-${String((latestStart + 2) % 100).padStart(2, "0")}`;
+          const hasNextAccounts = accounts.some(
+            (account) => account.financial_year === nextYear,
+          );
+          if (!hasNextAccounts) {
+            findings.push(
+              makeFinding(
+                `No FY ${nextYear} accounts in this data`,
+                "Missing information",
+                nextYear,
+                "No accounts filing for the next financial year is present in the supplied dataset.",
+                "The absence is reported as missing supplied data, not as non-compliance.",
+                "Check whether later accounts are available.",
+              ),
+            );
+          }
+        }
+        const missing = years.filter(
+          (year) =>
+            !String(year).startsWith("gap:") &&
+            !accounts.some((account) => account.financial_year === year),
+        );
+        if (missing.length) {
+          findings.push(
+            makeFinding(
+              "Missing accounts within supplied coverage",
+              "Missing information",
+              missing.join(", "),
+              "No accounts record is present for these years within the detected coverage.",
+              "The years are shown as gaps; no zero value is substituted.",
+              "Check whether a filing was omitted or not supplied.",
+            ),
+          );
+        }
+        const invalidYears = data.filings.filter(
+          (filing) =>
+            filing.financial_year !== null &&
+            !parseFinancialYear(filing.financial_year),
+        );
+        if (invalidYears.length) {
+          findings.push(
+            makeFinding(
+              "Invalid or malformed financial years",
+              "Unable to determine",
+              invalidYears.map((filing) => filing.id).join(", "),
+              "The records cannot be assigned to a reliable year range.",
+              "They remain in the Invalid Financial Year section and are excluded from year calculations.",
+              "Verify the original financial-year label.",
+              invalidYears.map((filing) => String(filing.id)),
+            ),
+          );
+        }
+        const loansOut = data.filings.filter((filing) =>
+          String(filing.form || "").toLowerCase().includes("repaid"),
+        );
+        const loansIn = data.filings.filter((filing) =>
+          String(filing.form || "").toLowerCase().includes("registered"),
+        );
+        const conflicts = loansOut.filter((out) =>
+          loansIn.some(
+            (inRecord) =>
+              out.lender &&
+              out.lender === inRecord.lender &&
+              out.amount_inr === inRecord.amount_inr &&
+              parseDate(out.filed) &&
+              parseDate(inRecord.filed) &&
+              parseDate(out.filed) < parseDate(inRecord.filed),
+          ),
+        );
+        if (conflicts.length) {
+          const ids = [
+            ...new Set(
+              [...conflicts, ...loansIn].map((filing) => String(filing.id)),
+            ),
+          ];
+          findings.push(
+            makeFinding(
+              "Possible loan chronology conflict",
+              "Potential anomaly",
+              ids.join(", "),
+              "A repayment predates a registration with the same lender and amount; the records may describe different transactions.",
+              "The date relationship is reported only as a possibility.",
+              "Verify both loan records and their transaction relationship.",
+              ids,
+            ),
+          );
+        }
+        return findings;
+      }
+
+      function render(data) {
+        activeData = data;
+        const filings = deduplicateFilings(data.filings);
+        const accounts = getAccounts(filings);
+        const years = getCoverageYears(filings);
+        const displayAccounts = getDisplayAccounts(accounts);
+        const latest = displayAccounts[displayAccounts.length - 1];
+        const duplicateIds = [
+          ...new Set(
+            data.filings
+              .map((filing) => String(filing.id))
+              .filter((id, index, array) => array.indexOf(id) !== index),
+          ),
+        ];
+        $("company").textContent = data.company;
+        const latestAccount = latest?.record;
+        const latestRevenue =
+          latestAccount &&
+          effectiveLakhs(
+            latestAccount.revenue,
+            effectiveUnit(latestAccount, accounts),
+          );
+        const latestProfit =
+          latestAccount &&
+          effectiveLakhs(
+            latestAccount.profit,
+            effectiveUnit(latestAccount, accounts),
+          );
+        const firstAccount = displayAccounts[0]?.record;
+        const firstRevenue =
+          firstAccount &&
+          effectiveLakhs(
+            firstAccount.revenue,
+            effectiveUnit(firstAccount, accounts),
+          );
+        const firstPeriod = displayAccounts[0]?.year;
+        const growth =
+          Number.isFinite(firstRevenue) &&
+          firstRevenue !== 0 &&
+          Number.isFinite(latestRevenue)
+            ? latestRevenue / firstRevenue
+            : null;
+        const lossEntries = displayAccounts.filter((entry) =>
+          Number.isFinite(
+            effectiveLakhs(
+              entry.record.profit,
+              effectiveUnit(entry.record, accounts),
+            ),
+          ) &&
+          effectiveLakhs(
+            entry.record.profit,
+            effectiveUnit(entry.record, accounts),
+          ) < 0,
+        );
+        const raised = filings
+          .filter((filing) => Number.isFinite(filing.raised_inr))
+          .reduce((total, filing) => total + filing.raised_inr, 0);
+        const margin =
+          Number.isFinite(latestRevenue) &&
+          latestRevenue !== 0 &&
+          Number.isFinite(latestProfit)
+            ? (latestProfit / latestRevenue) * 100
+            : null;
+        const summaryParts = [];
+        if (displayAccounts.length === 1 && latestAccount) {
+          summaryParts.push(
+            `One accounts period is supplied: FY ${latest.year}, with revenue of ${moneyInLakhs(latestRevenue)}.`,
+          );
+        } else if (latestAccount && firstAccount) {
+          summaryParts.push(
+            `Revenue ${growth === null ? "changed" : `${growth >= 1 ? "grew about" : "fell to"} ${growth >= 1 ? growth.toLocaleString("en-IN", { maximumFractionDigits: 0 }) : (1 / growth).toLocaleString("en-IN", { maximumFractionDigits: 1 })}${growth >= 1 ? " times" : " times less"}`} from ${moneyInLakhs(firstRevenue)} in FY ${firstPeriod} to ${moneyInLakhs(latestRevenue)} in FY ${latest.year}.`,
+          );
+        } else {
+          summaryParts.push("Not enough accounts records are supplied to assess growth.");
+        }
+        if (lossEntries.length) {
+          summaryParts.push(
+            `Loss years in the supplied accounts: ${lossEntries
+              .map((entry) => {
+                const loss = effectiveLakhs(
+                  entry.record.profit,
+                  effectiveUnit(entry.record, accounts),
+                );
+                return `FY ${entry.year} (${moneyInLakhs(loss)})`;
+              })
+              .join(", ")}.`,
+          );
+        }
+        summaryParts.push(
+          raised
+            ? `${moneyInLakhs(raised / 100000)} was raised in the supplied share allotment record.`
+            : "No money raised in a share allotment is shown in the supplied records.",
+        );
+        summaryParts.push(
+          latestAccount
+            ? `The latest supplied accounts show profit of ${moneyInLakhs(latestProfit)} in FY ${latest.year}.`
+            : "No latest accounts period is available.",
+        );
+        $("summaryText").textContent = summaryParts.join(" ");
+        const findings = buildFindings(data, years, duplicateIds);
+        $("stats").innerHTML = [
+          [latest?.year || "Unavailable", "Latest available accounts period"],
+          [latestRevenue !== null && latestRevenue !== undefined ? moneyInLakhs(latestRevenue) : "Unavailable", "Reported revenue · normalized"],
+          [latestProfit !== null && latestProfit !== undefined ? moneyInLakhs(latestProfit) : "Unavailable", "Reported profit · normalized"],
+          [margin === null ? "Unavailable" : `${margin.toLocaleString("en-IN", { maximumFractionDigits: 2 })}%`, "Calculated profit margin"],
+          [filings.length, "Filing records"],
+          [findings.length, "Detected issues"],
+        ]
+          .map(
+            ([value, label]) =>
+              `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`,
+          )
+          .join("");
+        renderChart(displayAccounts, years);
+        renderTimeline(data, years);
+        $("problems").innerHTML = findings.length
+          ? findings.map(renderFinding).join("")
+          : '<p class="small">No automated anomalies detected. This is not proof that the records are correct.</p>';
+      }
+
+      function showStatus(message, type = "") {
+        const status = $("uploadStatus");
+        status.className = "upload-status" + (type ? ` ${type}` : "");
+        status.textContent = message;
+      }
+
+      function showStaleDataBanner(filename) {
+        const banner = $("staleDataBanner");
+        banner.hidden = false;
+        banner.textContent =
+          `Upload failed — showing previously loaded dataset: ${activeData?.company || "Unknown company"} (${activeDatasetName || "Unknown filename"}). The failed upload was not applied.`;
+        $("fileName").textContent = filename;
+      }
+
+      function clearStaleDataBanner() {
+        $("staleDataBanner").hidden = true;
+        $("staleDataBanner").textContent = "";
+      }
+
+      $("jsonFile").addEventListener("change", async (event) => {
+        const input = event.target;
+        const file = input.files?.[0];
+        if (!file) return;
+        $("fileName").textContent = file.name;
+        if (file.size === 0) {
+          showStatus("File not loaded: this file is empty. The current dashboard remains unchanged.", "error");
+          showStaleDataBanner(file.name);
+          $("validationPanel").hidden = true;
+          input.value = "";
+          return;
+        }
+        try {
+          const text = await file.text();
+          let parsed;
+          try {
+            parsed = JSON.parse(text);
+          } catch (error) {
+            showStatus(`File not loaded: invalid JSON (${error.message}). The current dashboard remains unchanged.`, "error");
+            showStaleDataBanner(file.name);
+            $("validationPanel").hidden = true;
+            input.value = "";
+            return;
+          }
+          const result = validateData(parsed);
+          renderValidation(result);
+          if (result.errors.length) {
+            showStatus(
+              `File not loaded: ${result.errors.length} validation error(s). The current dashboard remains unchanged.`,
+              "error",
+            );
+            showStaleDataBanner(file.name);
+            input.value = "";
+            return;
+          }
+          setTimeout(() => {
+            render(parsed);
+            activeDatasetName = file.name;
+            clearStaleDataBanner();
+            $("dataLabel").textContent = "Uploaded data";
+            showStatus(
+              `Loaded ${parsed.filings.length.toLocaleString("en-IN")} filings from ${file.name}.${result.warnings.length ? ` ${result.warnings.join(" ")}` : ""}${parsed.note ? ` ${parsed.note}` : ""}`,
+              result.warnings.length ? "warning" : "",
+            );
+          }, 0);
+          input.value = "";
+        } catch (error) {
+          showStatus(`File not loaded: could not read this file (${error.message}). The current dashboard remains unchanged.`, "error");
+          showStaleDataBanner(file.name);
+          input.value = "";
+        }
+      });
+
+      async function loadSampleData() {
+        try {
+          const response = await fetch("filings.json");
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          const result = validateData(data);
+          renderValidation(result);
+          const blockingSampleErrors = result.errors.filter(
+            (error) => error.field !== "id",
+          );
+          if (blockingSampleErrors.length) {
+            throw new Error("filings.json did not pass validation.");
+          }
+          activeData = data;
+          activeDatasetName = "filings.json";
+          render(data);
+          $("dataLabel").textContent = "Sample data";
+          showStatus(
+            `Sample data loaded: ${data.filings.length.toLocaleString("en-IN")} filings.`,
+          );
+        } catch (error) {
+          $("company").textContent = "Sample data unavailable";
+          $("summaryText").textContent =
+            "The sample could not be loaded. Use the upload button to provide a filing JSON file.";
+          $("stats").innerHTML = "";
+          $("chart").innerHTML =
+            '<p class="small">No chart is available until filing data is loaded.</p>';
+          $("chartTable").innerHTML = "";
+          $("timeline").innerHTML =
+            '<p class="small">No timeline is available until filing data is loaded.</p>';
+          $("problems").innerHTML =
+            '<p class="small">No findings are available until filing data is loaded.</p>';
+          showStatus(
+            `Could not load filings.json: ${error.message}. Upload a JSON file to continue.`,
+            "error",
+          );
+        }
+      }
+
+      loadSampleData();
+    </script>
+  </body>
+</html>

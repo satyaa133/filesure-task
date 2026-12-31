@@ -1,0 +1,13 @@
+{
+  "company": "Missing Fields Example",
+  "filings": [
+    {
+      "id": "M-001",
+      "form": "Accounts",
+      "filed": "2024-10-30",
+      "financial_year": "2023-24",
+      "unit": "lakhs",
+      "revenue": 120.5
+    }
+  ]
+}
